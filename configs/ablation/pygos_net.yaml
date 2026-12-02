@@ -23,4 +23,10 @@ model:
   kwargs: {use_dcb: true}
 loss:
   class_path: pygosnet.losses.combined.CombinedLoss
-  kwargs: {use_hard_negative: true}
+  kwargs:
+    use_hard_negative: true
+    lambda_seg: 0.1
+    lambda_bg: 0.05
+    rho: 0.1
+    eta: 0.5
+    tolerance_margin: 1
