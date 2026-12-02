@@ -1,5 +1,3 @@
-
-import torch
 import torch.nn as nn
 
 from .structural import MaskedStructuralLoss
@@ -8,8 +6,10 @@ from .background import BackgroundSuppressionLoss
 
 
 class CombinedLoss(nn.Module):
-    """
-    L_total = SL* + lambda1 * L_seg + lambda2 * L_bg
+    """Combine structural, segmentation and background supervision.
+
+    An explicit False disables the added background term for ablations.
+    Omitting the switch preserves the legacy background MSE.
     """
 
     def __init__(
@@ -20,6 +20,10 @@ class CombinedLoss(nn.Module):
         ssim_data_range: float = 1.0,
         foreground_weight: float = 1.0,
         background_weight: float = 1.0,
+        use_hard_negative: bool | None = None,
+        rho: float = 0.1,
+        eta: float = 0.5,
+        tolerance_margin: int | None = None,
     ):
         super().__init__()
 
@@ -28,6 +32,9 @@ class CombinedLoss(nn.Module):
 
         self.lambda_seg = lambda_seg
         self.lambda_bg = lambda_bg
+        self.use_hard_negative = (
+            None if use_hard_negative is None else bool(use_hard_negative)
+        )
 
         self.structural_loss = MaskedStructuralLoss(
             num_scales=num_scales,
@@ -39,7 +46,12 @@ class CombinedLoss(nn.Module):
             background_weight=background_weight,
         )
 
-        self.background_loss = BackgroundSuppressionLoss()
+        self.background_loss = BackgroundSuppressionLoss(
+            use_hard_negative=self.use_hard_negative is True,
+            rho=rho,
+            eta=eta,
+            tolerance_margin=tolerance_margin,
+        )
 
     def forward(
         self,
@@ -66,13 +78,13 @@ class CombinedLoss(nn.Module):
 
         density_gt = batch["density"]
         seg_mask = batch["seg_mask"]
-
-        support_mask = seg_mask
+        # Older datasets used the same GT support map for both tasks.
+        structural_mask = batch.get("structural_mask", seg_mask)
 
         sl = self.structural_loss(
             density_pred,
             density_gt,
-            support_mask,
+            structural_mask,
         )
 
         seg = self.segmentation_loss(
@@ -80,10 +92,19 @@ class CombinedLoss(nn.Module):
             seg_mask,
         )
 
-        bg = self.background_loss(
-            density_pred,
-            support_mask,
-        )
+        if self.use_hard_negative is None:
+            bg = self.background_loss(density_pred, structural_mask)
+        elif self.use_hard_negative:
+            # The thresholded structural mask defines the margin. Positive GT
+            # tails from the truncated Gaussian are also excluded from mining.
+            bg = self.background_loss(
+                density_pred,
+                structural_mask,
+                truncated_support=density_gt > 0,
+                valid_mask=batch.get("valid_mask"),
+            )
+        else:
+            bg = density_pred[:0].sum()
 
         total = (
             sl
