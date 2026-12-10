@@ -1,0 +1,473 @@
+{
+  "sigma": 4.0,
+  "stride": 8,
+  "support_threshold": 0.001,
+  "count_tolerance": 0.001,
+  "sample_seed": 42,
+  "checks": {
+    "train": [
+      {
+        "image_id": "Bas2019_06c_0056~010_rg.chop.x1792.y3584.png",
+        "point_count": 381,
+        "density_sum": 380.9999973997178,
+        "difference": -2.6002821869042236e-06,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_04d_010~247_rg.chop.x3584.y3136.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_003~030_rg.chop.x6272.y4928.png",
+        "point_count": 220,
+        "density_sum": 220.00000059080003,
+        "difference": 5.908000275667291e-07,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_07e_0014~011_rg.chop.x4480.y6272.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_07e_0016~034_rg.chop.x2240.y4480.png",
+        "point_count": 9,
+        "density_sum": 9.000000080598511,
+        "difference": 8.059851097641513e-08,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_012~281_rg.chop.x8512.y6272.png",
+        "point_count": 1,
+        "density_sum": 0.9999999977389962,
+        "difference": -2.2610038286074996e-09,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_07e_0014~011_rg.chop.x4480.y8064.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_04d_010~247_rg.chop.x3584.y5376.png",
+        "point_count": 22,
+        "density_sum": 21.999999848808784,
+        "difference": -1.5119121599127539e-07,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_003~030_rg.chop.x4928.y5376.png",
+        "point_count": 21,
+        "density_sum": 20.99999980577013,
+        "difference": -1.94229869521223e-07,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_07e_0018~015_rg.chop.x3584.y3584.png",
+        "point_count": 500,
+        "density_sum": 500.00000181511655,
+        "difference": 1.815116547732032e-06,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_06c_0056~010_rg.chop.x2240.y5376.png",
+        "point_count": 124,
+        "density_sum": 123.9999998013136,
+        "difference": -1.9868639355991036e-07,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_008~154_rg.chop.x4480.y5824.png",
+        "point_count": 8,
+        "density_sum": 8.000000011555585,
+        "difference": 1.155558493337594e-08,
+        "shape": [
+          32,
+          32
+        ],
+        "support_matches": true,
+        "passed": true
+      }
+    ],
+    "val": [
+      {
+        "image_id": "Bas2019_08e_0017~008_rg.chop.x8512.y448.png",
+        "point_count": 18,
+        "density_sum": 17.999999964766175,
+        "difference": -3.523382474668324e-08,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_014~312_rg.chop.x4928.y5824.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_07e_0014~011_rg.chop.x896.y6720.png",
+        "point_count": 127,
+        "density_sum": 127.00000024537383,
+        "difference": 2.4537382614653325e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_06c_0056~010_rg.chop.x2688.y6720.png",
+        "point_count": 1187,
+        "density_sum": 1187.000000034218,
+        "difference": 3.421791916480288e-08,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_08e_0017~008_rg.chop.x3584.y3136.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_012~281_rg.chop.x7616.y1344.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_06c_0056~010_rg.chop.x3136.y8960.png",
+        "point_count": 91,
+        "density_sum": 90.99999954786335,
+        "difference": -4.5213664634502493e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_07e_0014~011_rg.chop.x2240.y6272.png",
+        "point_count": 528,
+        "density_sum": 528.0000016065621,
+        "difference": 1.6065621366578853e-06,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_07e_0020~009_rg.chop.x2240.y7168.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_0023~008_rg.chop.x3584.y4928.png",
+        "point_count": 23,
+        "density_sum": 22.999999855451733,
+        "difference": -1.4454826668952592e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_012~281_rg.chop.x7616.y4480.png",
+        "point_count": 586,
+        "density_sum": 586.0000005902414,
+        "difference": 5.902413704461651e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_0023~008_rg.chop.x5824.y5824.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      }
+    ],
+    "test": [
+      {
+        "image_id": "Bas2019_06c_0056~010_rg.chop.x4928.y8512.png",
+        "point_count": 22,
+        "density_sum": 22.000000012171995,
+        "difference": 1.2171994967502542e-08,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_0022~019_rg.chop.x4928.y4928.png",
+        "point_count": 89,
+        "density_sum": 89.00000009344228,
+        "difference": 9.34422814680147e-08,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_008~154_rg.chop.x4480.y3584.png",
+        "point_count": 520,
+        "density_sum": 519.999997948525,
+        "difference": -2.051475007647241e-06,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_003~030_rg.chop.x6272.y4480.png",
+        "point_count": 44,
+        "density_sum": 43.999999826317435,
+        "difference": -1.7368256521876901e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_0026~007_rg.chop.x6272.y4928.png",
+        "point_count": 175,
+        "density_sum": 174.99999987538598,
+        "difference": -1.2461401865948574e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_06c_0056~010_rg.chop.x4928.y8960.png",
+        "point_count": 437,
+        "density_sum": 437.00000083189605,
+        "difference": 8.318960453834734e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_014~312_rg.chop.x8064.y4480.png",
+        "point_count": 23,
+        "density_sum": 22.99999966536359,
+        "difference": -3.3463641102571273e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_003~030_rg.chop.x5376.y5376.png",
+        "point_count": 513,
+        "density_sum": 513.0000004461098,
+        "difference": 4.461097660168889e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_012~281_rg.chop.x8064.y5376.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_01c_012~281_rg.chop.x7616.y3584.png",
+        "point_count": 291,
+        "density_sum": 291.00000104415494,
+        "difference": 1.0441549420647789e-06,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_0022~019_rg.chop.x9856.y000.png",
+        "point_count": 30,
+        "density_sum": 29.999999858114734,
+        "difference": -1.4188526620273478e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "Bas2019_05C_0023~008_rg.chop.x2688.y5824.png",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      }
+    ],
+    "synthetic": [
+      {
+        "image_id": "empty",
+        "point_count": 0,
+        "density_sum": 0.0,
+        "difference": 0.0,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      },
+      {
+        "image_id": "edges",
+        "point_count": 3,
+        "density_sum": 3.000000104191713,
+        "difference": 1.0419171303510666e-07,
+        "shape": [
+          56,
+          56
+        ],
+        "support_matches": true,
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "dataset": "BAS aerial penguin tiles from Dryad DOI 10.5061/dryad.8931zcrv8",
+    "image_count": 738,
+    "split_counts": {
+      "train": 446,
+      "val": 146,
+      "test": 146
+    },
+    "seed": 42,
+    "method": "random shuffle with fixed seed and fixed 446/146/146 sizes",
+    "is_original_author_image_assignment": false,
+    "duplicate_annotation_source": "LUKE",
+    "warning": "Reconstructed split, not a recovered official per-image split. The source paper reports the 3:1:1 split sizes but not the per-image assignment in the supplied files."
+  },
+  "splits": {
+    "train": {
+      "images": 446,
+      "annotations": 83875,
+      "manifest_sha256": "42e5481100575400e97f3a8fd26b3ac061ab98cebe2b54f93b141b11335e1071",
+      "duplicate_ids": 0,
+      "matches_fixed_seed_order": true,
+      "matches_text_list": true,
+      "matches_full_manifest": true
+    },
+    "val": {
+      "images": 146,
+      "annotations": 23771,
+      "manifest_sha256": "cf23eba329ffcc3cc46760bcae6880972cc195da9ca6964398c0b9b34879a3f0",
+      "duplicate_ids": 0,
+      "matches_fixed_seed_order": true,
+      "matches_text_list": true,
+      "matches_full_manifest": true
+    },
+    "test": {
+      "images": 146,
+      "annotations": 27121,
+      "manifest_sha256": "e6c9975d7c1f376ef3c85ef05a6680841bb9af99aa846ef704da14868cef3e04",
+      "duplicate_ids": 0,
+      "matches_fixed_seed_order": true,
+      "matches_text_list": true,
+      "matches_full_manifest": true
+    }
+  },
+  "pairwise_intersections": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+  },
+  "pairwise_identical_rgb_tiles": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "covers_manifest": true
+}

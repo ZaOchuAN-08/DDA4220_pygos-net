@@ -1,5 +1,6 @@
 # Data and generated outputs
 outputs/
+experiments/final/
 *.pt
 *.pth
 *.ckpt

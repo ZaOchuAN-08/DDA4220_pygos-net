@@ -35,3 +35,12 @@ def test_crop_rebuild_points_in_bounds():
     # Seed is intentionally not fixed here; only geometric invariants are tested.
     _, points = transform(image, [(10, 10), (220, 220), (440, 440)])
     assert all(0 <= x < 256 and 0 <= y < 256 for x, y in points)
+
+
+def test_flip_preserves_left_boundary_annotation():
+    transform = TrainTransform(crop_size=256, horizontal_flip_p=1.0)
+    _, points = transform(Image.new("RGB", (256, 256)), [(0, 12), (0.5, 12)])
+    assert all(0 <= x < 256 for x, _ in points)
+    assert points[1] == (255.5, 12)
+    density, _ = make_density_targets(points, 256, 256)
+    assert np.isclose(density.sum(), 2)
