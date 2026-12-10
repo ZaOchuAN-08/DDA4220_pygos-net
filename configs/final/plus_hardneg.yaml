@@ -1,0 +1,10 @@
+common_training: common_training.yaml
+output_dir: experiments/final/plus_hardneg/seed_42
+
+model:
+  kwargs:
+    use_dcb: false
+
+loss:
+  kwargs:
+    use_hard_negative: true
