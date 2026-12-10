@@ -175,6 +175,81 @@ def relative_count_error(pred, gt) -> float:
     return float(abs(float(pred_array.sum()) - gt_total) / gt_total)
 
 
+def _density_map(values, name: str = "density") -> np.ndarray:
+    # requires a single-channel 2D map; [1,1,H,W] is squeezed
+    array = np.squeeze(np.asarray(to_numpy(values), dtype=np.float64))
+    if array.ndim != 2:
+        raise ValueError(f"{name} must be 2D, got shape {np.shape(array)}")
+    return array
+
+
+def _box_mean(array: np.ndarray, window: int) -> np.ndarray:
+    # separable moving average with edge padding, O(HW)
+    if window < 1 or window % 2 == 0:
+        raise ValueError("window must be a positive odd integer")
+    pad = window // 2
+    padded = np.pad(array, pad, mode="edge")
+    cumulative = np.cumsum(np.cumsum(padded, axis=0), axis=1)
+    cumulative = np.pad(cumulative, ((1, 0), (1, 0)))
+    total = (
+        cumulative[window:, window:]
+        - cumulative[:-window, window:]
+        - cumulative[window:, :-window]
+        + cumulative[:-window, :-window]
+    )
+    return total / float(window * window)
+
+
+# density-level metrics
+def density_correlation(pred, gt) -> float:
+    # Pearson r over stride-8 cells; scale-invariant, NaN if either map is constant
+    pred_array, gt_array = _paired(pred, gt)
+    pred_centered = pred_array - pred_array.mean()
+    gt_centered = gt_array - gt_array.mean()
+    denominator = float(np.sqrt((pred_centered**2).sum() * (gt_centered**2).sum()))
+    if denominator <= EPS:
+        return float("nan")
+    return float((pred_centered * gt_centered).sum() / denominator)
+
+
+def density_ssim(
+    pred,
+    gt,
+    window: int = 7,
+    normalize: bool = True,
+    data_range: float | None = None,
+) -> float:
+    # single-scale SSIM (Wang et al., 2004) on stride-8 maps
+    pred_map = _density_map(pred, "pred_density")
+    gt_map = _density_map(gt, "gt_density")
+    if pred_map.shape != gt_map.shape:
+        raise ValueError(f"prediction and GT density differ in shape: {pred_map.shape} vs {gt_map.shape}")
+    if gt_map.sum() <= EPS:
+        # empty tile: no spatial target to compare against
+        return float("nan")
+    if normalize:
+        # compare shapes, not magnitudes: both maps become unit mass
+        pred_map = pred_map / max(pred_map.sum(), EPS)
+        gt_map = gt_map / gt_map.sum()
+
+    if data_range is None:
+        data_range = float(max(pred_map.max(), gt_map.max()) - min(pred_map.min(), gt_map.min()))
+    if data_range <= EPS:
+        data_range = 1.0
+
+    c1 = (0.01 * data_range) ** 2
+    c2 = (0.03 * data_range) ** 2
+    mu_pred = _box_mean(pred_map, window)
+    mu_gt = _box_mean(gt_map, window)
+    var_pred = _box_mean(pred_map**2, window) - mu_pred**2
+    var_gt = _box_mean(gt_map**2, window) - mu_gt**2
+    cov = _box_mean(pred_map * gt_map, window) - mu_pred * mu_gt
+
+    numerator = (2 * mu_pred * mu_gt + c1) * (2 * cov + c2)
+    denominator = (mu_pred**2 + mu_gt**2 + c1) * (var_pred + var_gt + c2)
+    return float(np.mean(numerator / denominator))
+
+
 def summarize_counts(pred_counts, gt_counts) -> dict:
     pred_array, gt_array = _paired(pred_counts, gt_counts)
     diffs = pred_array - gt_array
