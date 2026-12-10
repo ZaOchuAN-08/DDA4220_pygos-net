@@ -1,0 +1,14 @@
+common_training: ../final/common_training.yaml
+output_dir: outputs/pilot/plus_hardneg_lbg_0p025
+
+training:
+  epochs: 5
+
+model:
+  kwargs:
+    use_dcb: false
+
+loss:
+  kwargs:
+    use_hard_negative: true
+    lambda_bg: 0.025
