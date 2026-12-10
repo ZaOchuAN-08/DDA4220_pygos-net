@@ -16,7 +16,7 @@
 
 ## 共同权重
 
-全组应复制同一份 `shared_init_seed42.pt`。该文件由 B 单独分发，约 95 MiB，不随本次 Git 提交上传；它也被当前 `.gitignore` 排除。
+全组使用仓库中的 `initialization/shared_init_seed42.pt`，约 95 MiB。对应的 `initialization/shared_init_seed42.pt.sha256` 保存文件校验值。本次仅对这份固定初始权重添加 `.gitignore` 例外，其他训练 checkpoint 仍被忽略。
 
 约定的 SHA-256：
 
@@ -62,8 +62,8 @@ model = model.to(device)
 
 ```powershell
 $env:PYTHONPATH = "src"
-python scripts/prepare_initial_weights.py --output path/to/shared_init_seed42.pt --verify-only
-python scripts/check_b_final.py --mode audit --initialization path/to/shared_init_seed42.pt --output-dir outputs/b_model_audit --device cuda
+python scripts/prepare_initial_weights.py --output initialization/shared_init_seed42.pt --verify-only
+python scripts/check_b_final.py --mode audit --initialization initialization/shared_init_seed42.pt --output-dir outputs/b_model_audit --device cuda
 ```
 
 `--output-dir` 必须是新目录。audit 不训练、不需要图片，也不下载官方权重。fit 使用项目 train manifest 和已恢复的原图；benchmark 使用合成输入。诊断数据来自训练集，MPS 耗时不代表 RTX 4050 性能；这些结果不属于正式 validation/test 成绩。
