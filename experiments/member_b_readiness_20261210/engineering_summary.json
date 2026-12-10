@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-10",
+  "formal_experiment_started": false,
+  "base_commit": "75ea63df3dbc6574ff693a78391b4de8a1296923",
+  "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+  "model_audit": [
+    {
+      "variant": "baseline",
+      "parameters": 22974530,
+      "outputs": [
+        {
+          "input": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "density": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "finite": true,
+          "nonnegative_density": true
+        },
+        {
+          "input": [
+            1,
+            3,
+            448,
+            448
+          ],
+          "density": [
+            1,
+            1,
+            56,
+            56
+          ],
+          "finite": true,
+          "nonnegative_density": true
+        },
+        {
+          "input": [
+            1,
+            3,
+            256,
+            448
+          ],
+          "density": [
+            1,
+            1,
+            32,
+            56
+          ],
+          "finite": true,
+          "nonnegative_density": true
+        }
+      ]
+    },
+    {
+      "variant": "plus_dcb",
+      "parameters": 24941506,
+      "outputs": [
+        {
+          "input": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "density": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "finite": true,
+          "nonnegative_density": true
+        },
+        {
+          "input": [
+            1,
+            3,
+            448,
+            448
+          ],
+          "density": [
+            1,
+            1,
+            56,
+            56
+          ],
+          "finite": true,
+          "nonnegative_density": true
+        },
+        {
+          "input": [
+            1,
+            3,
+            256,
+            448
+          ],
+          "density": [
+            1,
+            1,
+            32,
+            56
+          ],
+          "finite": true,
+          "nonnegative_density": true
+        }
+      ],
+      "dilations": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "branch_channels": [
+        128,
+        128,
+        128
+      ],
+      "projection_channels": 512
+    }
+  ],
+  "fit_runs": [
+    {
+      "directory": "fit",
+      "variant": "baseline",
+      "optimizer_steps": 80,
+      "physical_batch_size": 1,
+      "effective_batch_size": 1,
+      "sample_presentations": 80,
+      "initial_loss": 0.6667385343462229,
+      "last_loss": 0.3406697923783213,
+      "last_masked_train_mae": 72.06511306762695,
+      "lowest_logged_train_mae": 11.054195404052734,
+      "last_true_counts": [
+        24,
+        112,
+        358,
+        0
+      ],
+      "last_masked_counts": [
+        0.0,
+        0.0,
+        205.7395477294922,
+        0.0
+      ]
+    },
+    {
+      "directory": "fit",
+      "variant": "plus_dcb",
+      "optimizer_steps": 80,
+      "physical_batch_size": 1,
+      "effective_batch_size": 1,
+      "sample_presentations": 80,
+      "initial_loss": 0.6669583115726709,
+      "last_loss": 0.3128319624811411,
+      "last_masked_train_mae": 123.5,
+      "lowest_logged_train_mae": 123.47102342452854,
+      "last_true_counts": [
+        24,
+        112,
+        358,
+        0
+      ],
+      "last_masked_counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "directory": "fit_extended",
+      "variant": "baseline",
+      "optimizer_steps": 400,
+      "physical_batch_size": 1,
+      "effective_batch_size": 1,
+      "sample_presentations": 400,
+      "initial_loss": 0.6667385343462229,
+      "last_loss": 0.07045688821233398,
+      "last_masked_train_mae": 0.9481711387634277,
+      "lowest_logged_train_mae": 0.7195019721984863,
+      "last_true_counts": [
+        24,
+        112,
+        358,
+        0
+      ],
+      "last_masked_counts": [
+        23.28611183166504,
+        112.3922119140625,
+        355.31341552734375,
+        0.0
+      ]
+    },
+    {
+      "directory": "fit_extended",
+      "variant": "plus_dcb",
+      "optimizer_steps": 400,
+      "physical_batch_size": 1,
+      "effective_batch_size": 1,
+      "sample_presentations": 400,
+      "initial_loss": 0.6669583115726709,
+      "last_loss": 0.19852005073335022,
+      "last_masked_train_mae": 14.880938291549683,
+      "lowest_logged_train_mae": 4.172012805938721,
+      "last_true_counts": [
+        24,
+        112,
+        358,
+        0
+      ],
+      "last_masked_counts": [
+        13.963292121887207,
+        100.98512268066406,
+        319.52783203125,
+        0.0
+      ]
+    },
+    {
+      "directory": "fit_dcb_800",
+      "variant": "plus_dcb",
+      "optimizer_steps": 800,
+      "physical_batch_size": 1,
+      "effective_batch_size": 1,
+      "sample_presentations": 800,
+      "initial_loss": 0.6669583115726709,
+      "last_loss": 0.06568929937202483,
+      "last_masked_train_mae": 18.369699001312256,
+      "lowest_logged_train_mae": 0.891230583190918,
+      "last_true_counts": [
+        24,
+        112,
+        358,
+        0
+      ],
+      "last_masked_counts": [
+        26.90912437438965,
+        128.23965454101562,
+        412.33001708984375,
+        0.0
+      ]
+    },
+    {
+      "directory": "fit_dcb_accum4",
+      "variant": "plus_dcb",
+      "optimizer_steps": 400,
+      "physical_batch_size": 1,
+      "effective_batch_size": 4,
+      "sample_presentations": 1600,
+      "initial_loss": 0.6669583115726709,
+      "last_loss": 0.05424679294227985,
+      "last_masked_train_mae": 3.378077507019043,
+      "lowest_logged_train_mae": 2.1909894943237305,
+      "last_true_counts": [
+        24,
+        112,
+        358,
+        0
+      ],
+      "last_masked_counts": [
+        23.71731948852539,
+        112.33781433105469,
+        345.1081848144531,
+        0.0
+      ]
+    }
+  ],
+  "benchmark": {
+    "environment": {
+      "device": "mps",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "torch": "2.15.0",
+      "cuda_available": false,
+      "mps_available": true,
+      "gpu": "Apple GPU",
+      "seed": 42,
+      "threads": 4,
+      "dtype": "float32",
+      "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+      "base_commit": "75ea63df3dbc6574ff693a78391b4de8a1296923",
+      "checker_sha256": "4db0e41214d2f648590f5866ac9ff305b7d50710a43f2f863ab2109a04a576d3",
+      "formal_experiment": false
+    },
+    "input": [
+      1,
+      3,
+      448,
+      448
+    ],
+    "operation": "model.eval(); no_grad(); model.predict()",
+    "warmup": 10,
+    "repeats": 60,
+    "notes": "Synthetic RGB input. Conv MACs exclude activation, pool, interpolation, concat and masking. MPS live allocation is not peak memory. These are local engineering timings, not RTX4050 results.",
+    "models": [
+      {
+        "variant": "baseline",
+        "parameters": 22974530,
+        "conv_macs_per_image": 87282958336,
+        "median_ms": 44.328270509140566,
+        "p10_ms": 42.2590788512025,
+        "p90_ms": 46.538987511303276,
+        "raw_ms": [
+          42.8178749862127,
+          42.502792028244585,
+          43.75825001625344,
+          42.161624995060265,
+          44.9189159553498,
+          46.30458395695314,
+          44.99070899328217,
+          46.56024998985231,
+          45.80087499925867,
+          44.173667032737285,
+          44.93683303007856,
+          46.29291599849239,
+          46.408416994381696,
+          45.818125014193356,
+          42.46850003255531,
+          44.329750002361834,
+          46.33116704644635,
+          45.18162499880418,
+          46.53662501368672,
+          43.88154199114069,
+          42.33912500785664,
+          42.22850000951439,
+          42.390417016576976,
+          43.70741703314707,
+          42.03379194950685,
+          42.20741696190089,
+          43.63279102835804,
+          42.26145794382319,
+          42.12833399651572,
+          42.23766701761633,
+          43.64808299578726,
+          42.94962499989197,
+          44.19808299280703,
+          43.900165997911245,
+          42.71645803237334,
+          42.37162502249703,
+          42.42554196389392,
+          44.251374958548695,
+          42.35920897917822,
+          42.74212499149144,
+          43.85762504534796,
+          42.446750041563064,
+          46.66554200230166,
+          46.46366700762883,
+          46.39566596597433,
+          45.018083008471876,
+          46.25208297511563,
+          46.16175004048273,
+          46.08520801411942,
+          45.14000000199303,
+          46.453833987470716,
+          46.562708041165024,
+          44.3267910159193,
+          45.19433400128037,
+          46.53175000566989,
+          46.61770799430087,
+          46.32933298125863,
+          47.10429103579372,
+          45.0608329847455,
+          46.639917010907084
+        ],
+        "cuda_peak_allocated_bytes": null,
+        "mps_live_allocated_bytes_after_forward": 95372032
+      },
+      {
+        "variant": "plus_dcb",
+        "parameters": 24941506,
+        "conv_macs_per_image": 93448585216,
+        "median_ms": 48.55495848460123,
+        "p10_ms": 46.20968301896937,
+        "p90_ms": 50.572308572009206,
+        "raw_ms": [
+          50.54658302105963,
+          50.79199996544048,
+          50.48754200106487,
+          49.68145798193291,
+          48.66341600427404,
+          50.62362499302253,
+          50.44904100941494,
+          50.56850000983104,
+          48.088124953210354,
+          48.033209051936865,
+          50.57583295274526,
+          50.05087499739602,
+          50.02258298918605,
+          47.96666599577293,
+          46.37433297466487,
+          46.23862501466647,
+          47.79904196038842,
+          46.188083011657,
+          47.844958025962114,
+          46.23616597382352,
+          46.109332994092256,
+          47.69795900210738,
+          46.21208301978186,
+          47.85791703034192,
+          48.56020800070837,
+          48.596000007819384,
+          48.30391600262374,
+          50.44608295429498,
+          48.54970896849409,
+          48.47729194443673,
+          49.65608299244195,
+          50.667416013311595,
+          48.58799994690344,
+          50.23704201448709,
+          50.43666600249708,
+          50.78841600334272,
+          50.004417018499225,
+          50.30958401039243,
+          49.49295800179243,
+          49.91258401423693,
+          50.281666044611484,
+          49.92391698760912,
+          49.88908302038908,
+          47.94562503229827,
+          50.9444170165807,
+          50.47383304918185,
+          50.571916974149644,
+          48.20370895322412,
+          47.957041999325156,
+          46.11799999838695,
+          47.80541599029675,
+          46.15875001763925,
+          46.04770801961422,
+          47.71283298032358,
+          45.979291026014835,
+          47.79595899162814,
+          46.30779195576906,
+          46.333457983564585,
+          48.35033300332725,
+          48.49299998022616
+        ],
+        "cuda_peak_allocated_bytes": null,
+        "mps_live_allocated_bytes_after_forward": 103239936
+      }
+    ]
+  },
+  "remaining": [
+    "A connects shared initialization to fresh training runs and records its hash",
+    "Team agrees whether to use gradient accumulation and final training budget",
+    "Run formal +DCB on the gaming laptop",
+    "D evaluates the validation-selected best checkpoint"
+  ],
+  "migration_note": "Historical engineering results from the integration-based B work; not formal CUDA validation/test results. This main-based change does not modify training, losses or evaluation.",
+  "historical_integration_tests": "94 passed in 7.71s",
+  "historical_loss_commit_pending_integration": "7ab606a5de4c72ba7d08fde6eb92ceefa46519dd",
+  "current_main_base_commit": "d1cf7dd68c31ed6250584ecb581067404d40b84e",
+  "current_main_test_record": "tests_main.txt"
+}

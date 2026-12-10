@@ -1,0 +1,34 @@
+{
+  "weights_file": "shared_init_seed42.pt",
+  "metadata": {
+    "seed": 42,
+    "created_utc": "2026-12-09T15:40:25.927706+00:00",
+    "source_commit": "75ea63df3dbc6574ff693a78391b4de8a1296923",
+    "source_files_sha256": {
+      "scripts/prepare_initial_weights.py": "8d736412ea5252864560a81b1a530f04a63039ce814663f737074b71ec2871ea",
+      "src/pygosnet/models/initialization.py": "0fedb92cfb6bfb81ed7e03bfe3769ae7aadedf6d8be0ce56d67608f1dc38275d",
+      "src/pygosnet/models/pygosnet.py": "75df5fb420afed53d3fecd7fb6afda71d4d19cd586bc5e76c6c56b6f940730e4",
+      "src/pygosnet/models/backbone.py": "296bff0ab76aaf8b8b0a22be5633f4d9ff84d0c7f36a2bc47f3132027c22bda4",
+      "src/pygosnet/models/dcb.py": "ee8ebbef80504d3f25d57cf05cbb48aace8ce266255f47904393546b06027b06"
+    },
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "generation_device": "cpu",
+    "pretrained_weights": "VGG19_Weights.IMAGENET1K_V1",
+    "pretrained_url": "https://download.pytorch.org/models/vgg19-dcbb9e9d.pth",
+    "pretrained_file_sha256": "dcbb9e9dad569fff7a846263a77324fc34978fea2bfb039c012d710e1776ae44",
+    "pretrained_encoder_tensors_verified": 32,
+    "unused_pretrained_layers": "classifier; pool5 has no parameters",
+    "random_convolution_initialization": "normal(mean=0, std=0.01); bias=0",
+    "dcb_branch_channels": 128,
+    "training_steps": 0,
+    "optimizer_state_included": false
+  },
+  "verification": {
+    "common_tensors_exactly_equal": 44,
+    "dcb_and_full_all_tensors_exactly_equal": 52,
+    "baseline_and_hardnegative_share_same_loader_and_model_structure": true,
+    "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+    "training_started": false
+  }
+}

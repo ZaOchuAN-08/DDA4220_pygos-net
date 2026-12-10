@@ -1,0 +1,7 @@
+{
+  "common_tensors_exactly_equal": 44,
+  "dcb_and_full_all_tensors_exactly_equal": 52,
+  "baseline_and_hardnegative_share_same_loader_and_model_structure": true,
+  "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+  "training_started": false
+}
