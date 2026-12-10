@@ -1,6 +1,7 @@
 seed: 42
 deterministic: true
-shared_initialization: experiments/final/initialization/seed_{seed}.pt
+shared_initialization: initialization/shared_init_seed42.pt
+shared_initialization_sha256: "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3"
 
 data:
   train_manifest: data/splits/train.jsonl
@@ -24,7 +25,7 @@ training:
 model:
   class_path: pygosnet.models.pygosnet.PygosNet
   kwargs:
-    pretrained: true
+    pretrained: false
 
 loss:
   class_path: pygosnet.losses.combined.CombinedLoss

@@ -83,7 +83,7 @@ python scripts/train.py --config configs/ablation/pygos_net.yaml
 
 For a short debug run, append `--epochs 2`. Resume from a checkpoint with `--resume outputs/baseline/last.pt`.
 
-For the Final Baseline, dataset audit, and checkpoint handoff, follow [the Final reproducibility guide](docs/reproducibility.md). The Final seed-42 training entry point uses `scripts/train.py --config configs/final/baseline.yaml --require-cuda`.
+For the Final Baseline, dataset audit, and checkpoint handoff, follow [the Final reproducibility guide](docs/reproducibility.md). The Final seed-42 configuration verifies and uses Member B's shared initialization at `initialization/shared_init_seed42.pt`.
 
 ## 5. Outputs
 

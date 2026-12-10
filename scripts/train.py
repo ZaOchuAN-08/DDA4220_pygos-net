@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from hashlib import sha256
 import importlib
 import importlib.metadata
 import json
@@ -18,7 +17,7 @@ import yaml
 
 from pygosnet.data.loader import build_loaders
 from pygosnet.engine import Trainer
-from pygosnet.engine.initialization import apply_shared_initialization
+from pygosnet.models.initialization import file_sha256, load_shared_initialization
 
 
 def seed_everything(seed: int, deterministic: bool = True):
@@ -53,14 +52,6 @@ def load_config(path):
     return config
 
 
-def file_hash(path):
-    digest = sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def git_output(root, *args):
     try:
         result = subprocess.run(["git", "-C", str(root), *args], capture_output=True,
@@ -70,7 +61,7 @@ def git_output(root, *args):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def run_metadata(root, config, device, initialization):
+def run_metadata(root, config, device, initialization_sha256):
     code_root = Path(__file__).resolve().parents[1]
     paths = {key: root / config["data"][key] for key in ("train_manifest", "val_manifest")}
     if "test_manifest" in config["data"]:
@@ -88,11 +79,11 @@ def run_metadata(root, config, device, initialization):
         "git_dirty": bool(dirty) if dirty is not None else None,
         "git_status": dirty,
         "training_source_sha256": {
-            path.relative_to(code_root).as_posix(): file_hash(path)
+            path.relative_to(code_root).as_posix(): file_sha256(path)
             for path in [Path(__file__).resolve(), *sorted((code_root / "src/pygosnet").rglob("*.py"))]
         },
-        "manifest_sha256": {key: file_hash(path) for key, path in paths.items()},
-        "initialization_sha256": file_hash(initialization) if initialization else None,
+        "manifest_sha256": {key: file_sha256(path) for key, path in paths.items()},
+        "initialization_sha256": initialization_sha256,
     }
 
 
@@ -109,7 +100,8 @@ def main():
     root = args.project_root.resolve()
     config = load_config(args.config)
     seed = int(config["seed"])
-    seed_everything(seed, bool(config.get("deterministic", True)))
+    deterministic = bool(config.get("deterministic", True))
+    seed_everything(seed, deterministic)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if args.require_cuda and device != "cuda":
         parser.error("CUDA is unavailable in this Python environment")
@@ -128,20 +120,39 @@ def main():
     if not args.resume and any((run_dir / name).exists() for name in ("history.csv", "last.pt")):
         parser.error(f"Run already exists at {run_dir}. Use --resume or select a new output directory")
 
+    kwargs = config["model"].get("kwargs", {}).copy()
+    initialization = None
+    initialization_sha256 = None
+    expected_hash = config.get("shared_initialization_sha256")
+    if final_run:
+        initialization = root / config["shared_initialization"]
+        if not expected_hash:
+            parser.error("shared_initialization_sha256 is required for shared weights")
+        try:
+            initialization_sha256 = file_sha256(initialization)
+        except OSError as error:
+            parser.error(f"Cannot read shared initialization {initialization}: {error}")
+        if initialization_sha256 != expected_hash:
+            parser.error(f"Shared initialization SHA-256 mismatch for {initialization}. "
+                         f"Expected {expected_hash}, got {initialization_sha256}")
+        kwargs["pretrained"] = False
+        config["model"]["kwargs"] = kwargs
+    elif expected_hash is not None:
+        parser.error("shared_initialization is required with shared_initialization_sha256")
+
     model_cls = load_class(config["model"]["class_path"])
     loss_cls = load_class(config["loss"]["class_path"])
-    kwargs = config["model"].get("kwargs", {}).copy()
-    initialization = root / config["shared_initialization"].format(seed=seed) if final_run else None
-    create_init = initialization is not None and not initialization.exists() and not args.resume
-    if initialization is not None and not create_init:
-        kwargs["pretrained"] = False
-    if create_init and kwargs.get("use_dcb", True):
-        parser.error("Initialize this seed with the Baseline configuration before running a DCB variant")
     model = model_cls(**kwargs)
     if initialization is not None and not args.resume:
-        apply_shared_initialization(model, initialization, seed, create=create_init)
+        info = load_shared_initialization(model, initialization)
+        if info["initialization_sha256"] != initialization_sha256:
+            parser.error(f"Shared initialization changed during loading: {initialization}")
+        if info.get("seed") != seed:
+            parser.error(f"Shared initialization was generated for seed {info.get('seed')}; configured seed is {seed}")
     model = model.to(device)
     criterion = loss_cls(**config["loss"].get("kwargs", {})).to(device)
+    if final_run:
+        seed_everything(seed, deterministic)
     optimizer = torch.optim.Adam(model.parameters(), lr=float(config["training"]["lr"]),
                                  weight_decay=float(config["training"]["weight_decay"]))
     train_loader, val_loader = build_loaders(config, root)
@@ -149,7 +160,7 @@ def main():
                       selection_start_epoch=int(config["training"]["selection_start_epoch"]),
                       grad_clip_norm=config["training"].get("grad_clip_norm"))
     if final_run:
-        metadata = run_metadata(root, config, device, initialization)
+        metadata = run_metadata(root, config, device, initialization_sha256)
         config["data_sha256"] = metadata["manifest_sha256"]
         config["initialization_sha256"] = metadata["initialization_sha256"]
     if args.resume:

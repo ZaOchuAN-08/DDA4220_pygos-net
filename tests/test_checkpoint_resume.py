@@ -7,7 +7,6 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset
 
 from pygosnet.engine import Trainer
-from pygosnet.engine.initialization import SHARED_MODULES, apply_shared_initialization
 
 
 class RandomBatch(Dataset):
@@ -83,19 +82,3 @@ def test_resume_epoch_six_matches_continuous_training(tmp_path):
         original = torch.load(continuous_path / filename, weights_only=False)
         restarted = torch.load(resume_path / filename, weights_only=False)
         assert original["epoch"] == restarted["epoch"]
-
-
-def test_shared_initialization_leaves_variant_module_intact(tmp_path):
-    baseline = nn.Module()
-    variant = nn.Module()
-    for name in SHARED_MODULES:
-        setattr(baseline, name, nn.Linear(2, 2))
-        setattr(variant, name, nn.Linear(2, 2))
-    variant.context = nn.Linear(2, 2)
-    context = variant.context.weight.detach().clone()
-    path = tmp_path / "init.pt"
-    apply_shared_initialization(baseline, path, 42, create=True)
-    apply_shared_initialization(variant, path, 42)
-    for name in SHARED_MODULES:
-        assert torch.equal(getattr(baseline, name).weight, getattr(variant, name).weight)
-    assert torch.equal(variant.context.weight, context)
