@@ -13,7 +13,7 @@ import random
 import zipfile
 from pathlib import Path
 
-from pygosnet.data.manifest import audit_dataset, build_rows, write_conflict_csv
+from pygosnet.data.manifest import audit_dataset, build_rows, list_image_paths, write_conflict_csv
 
 
 def extract_archive(archive_path: Path, project_root: Path):
@@ -53,15 +53,24 @@ def write_jsonl(path: Path, rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--archive", type=Path, required=True, help="Original Dryad ZIP")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--archive", type=Path, help="Original Dryad ZIP")
+    source.add_argument("--use-local-raw", action="store_true", help="Use the already extracted data/raw tree")
     parser.add_argument("--project-root", type=Path, default=Path.cwd())
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--duplicate-source", choices=["MAISIE", "LUKE"], default=None,
                         help="Explicit source to use for the 13 overlapping image annotations")
     args = parser.parse_args()
     root = args.project_root.resolve()
-    image_root, annotation_root = extract_archive(args.archive.resolve(), root)
-    image_paths = sorted(p for p in image_root.rglob("*.png") if p.is_file())
+    if args.use_local_raw:
+        raw = root / "data/raw"
+        image_root = raw / "images"
+        annotation_root = raw if list(raw.glob("*_export*.json")) else raw / "annotations"
+    else:
+        image_root, annotation_root = extract_archive(args.archive.resolve(), root)
+    image_paths = list_image_paths(image_root)
+    if not image_paths or not list(annotation_root.glob("*_export*.json")):
+        parser.error(f"Expected BAS tile PNGs in {image_root} and Labelbox exports in {annotation_root}")
     audit = audit_dataset(image_paths, annotation_root)
     audit_path = root / "data" / "processed" / "dataset_audit.json"
     audit_path.parent.mkdir(parents=True, exist_ok=True)

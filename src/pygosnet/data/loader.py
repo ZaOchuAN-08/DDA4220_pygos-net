@@ -30,10 +30,12 @@ def build_loaders(config, project_root="."):
         "num_workers": int(data_cfg["num_workers"]),
         "pin_memory": bool(data_cfg["pin_memory"]),
         "worker_init_fn": seed_worker,
-        "persistent_workers": int(data_cfg["num_workers"]) > 0,
+        # Each epoch seeds fresh workers from the saved loader generators.
+        "persistent_workers": False,
     }
     train_loader = DataLoader(train_set, batch_size=int(config["training"]["batch_size"]),
                               shuffle=True, drop_last=False, generator=generator, **common)
     val_loader = DataLoader(val_set, batch_size=int(config["training"]["batch_size"]),
-                            shuffle=False, drop_last=False, **common)
+                            shuffle=False, drop_last=False,
+                            generator=torch.Generator().manual_seed(int(config["seed"]) + 1), **common)
     return train_loader, val_loader

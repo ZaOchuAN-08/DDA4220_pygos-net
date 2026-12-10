@@ -1,10 +1,20 @@
-# reproducibility notes
+# Reproduce the Final Baseline
 
 ## Data and split
 
 The paper/proposal specifies 738 tiles and a 446/146/146 train/validation/test split. The distributed Dryad archive does not include a per-image split list in its root. `scripts/prepare_data.py` therefore creates a fixed-seed random reconstruction with seed 42 and writes the exact selected filenames to JSONL. This is a reproducible local split, not a recovered original-author split.
 
-The Labelbox export audit must be retained. The supplied files contain 753 records, 740 unique `External ID` values, 13 duplicate image IDs, and 2 annotation IDs with no corresponding PNG. The overlapping annotations are not identical. Choosing MAISIE for all overlaps yields 134,660 point annotations across the 738 matched images; choosing LUKE yields 134,767. Both differ from the proposal/paper total 135,279. The preparation script requires an explicit `--duplicate-source` choice (`MAISIE` or `LUKE`) and does not silently merge the labels. This count discrepancy should be raised with the group/instructor before claiming exact reproduction of the published annotation total.
+The Labelbox export audit and generated manifests are described in [the Final data and training report sections](final_report_a.md). The Final runs use the LUKE overlap policy. The four JSON reports under `experiments/data_audit/` capture the source version, annotation reconciliation, split checks, and density mass checks.
+
+Install the project into a Python environment with an appropriate CUDA-enabled PyTorch build for formal training. From the repository root, run:
+
+```bash
+python -m pip install -e ".[dev]"
+python scripts/audit_final_data.py
+python -m pytest
+```
+
+To rebuild manifests from a fresh copy of the dataset, use `python scripts/prepare_data.py --archive <dryad-zip> --seed 42 --duplicate-source LUKE`. With the repository's extracted raw tree, use `python scripts/prepare_data.py --use-local-raw --seed 42 --duplicate-source LUKE`. Preparation writes the manifest and split files. The read-only audit of the input data is a separate command and writes the four reports.
 
 ## Targets
 
@@ -14,11 +24,22 @@ The Labelbox export audit must be retained. The supplied files contain 753 recor
 - The 448x448 density map is sum-pooled into a 56x56 target (stride 8); its sum remains the image count.
 - Segmentation support is `density_target > 1e-3` at stride-8 resolution.
 - Training randomly crops 256x256 images and rebuilds the density target from points inside the crop. Horizontal flipping also transforms point coordinates.
-- Validation uses full 448x448 images.
+- Validation and test use full 448x448 images.
 
 ## Training protocol
 
-The default configuration follows the proposal: Adam, learning rate 1e-5, weight decay 1e-4, batch size 16, 600 epochs. Starting at epoch 101, checkpoint selection minimizes validation MAE + RMSE. Test data must not be used for checkpoint selection or hyperparameter tuning.
+The Final YAML and checkpoint rule are described in [the Final training protocol](final_training_protocol.md). Start and resume the seed-42 Baseline with:
+
+```bash
+python scripts/train.py --config configs/final/baseline.yaml --require-cuda
+python scripts/train.py --config configs/final/baseline.yaml --require-cuda --resume experiments/final/baseline/seed_42/last.pt
+```
+
+Use `--stop-after N` to pause after epoch N while preserving the configured total budget. For a separate debug run, use `--epochs 2 --output-dir outputs/final-baseline-smoke`. Debug runs before the checkpoint selection window produce `last.pt`. Model initialization uses torchvision's VGG-19 weights on the first run. `TORCH_HOME` can point to an existing Torch weight cache.
+
+Use `experiments/final/baseline/seed_42/history.csv` to inspect learning rate, training loss components, validation MAE and RMSE, and per-epoch runtime. Check `run_metadata.json` for software versions, hardware, Git state, and input hashes. Use `config.yaml` for the resolved training configuration. Compare `best.pt` and `last.pt` using the checkpoint epoch and the corresponding CSV rows.
+
+For the A portion of the submission bundle, include the source, scripts, configs, tests, docs, four audit JSON reports, manifest and split files, and the completed Baseline bundle. Keep the shared initialization and checkpoint weights in the bundle or alongside it in group storage with their paths and SHA-256 values recorded. Review permissions and size limits before bundling the raw images.
 
 ## Shared interface with B and C
 

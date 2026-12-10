@@ -1,0 +1,32 @@
+seed: 42
+deterministic: true
+shared_initialization: experiments/final/initialization/seed_{seed}.pt
+
+data:
+  train_manifest: data/splits/train.jsonl
+  val_manifest: data/splits/val.jsonl
+  test_manifest: data/splits/test.jsonl
+  crop_size: 256
+  sigma: 4.0
+  stride: 8
+  support_threshold: 0.001
+  num_workers: 0
+  pin_memory: true
+
+training:
+  epochs: 200
+  batch_size: 1
+  lr: 0.00001
+  weight_decay: 0.0001
+  selection_start_epoch: 101
+  grad_clip_norm: null
+
+model:
+  class_path: pygosnet.models.pygosnet.PygosNet
+  kwargs:
+    pretrained: true
+
+loss:
+  class_path: pygosnet.losses.combined.CombinedLoss
+  kwargs:
+    lambda_seg: 0.1
