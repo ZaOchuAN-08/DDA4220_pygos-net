@@ -83,6 +83,8 @@ python scripts/train.py --config configs/ablation/pygos_net.yaml
 
 For a short debug run, append `--epochs 2`. Resume from a checkpoint with `--resume outputs/baseline/last.pt`.
 
+For the Final Baseline, dataset audit, and checkpoint handoff, follow [the Final reproducibility guide](docs/reproducibility.md). The Final seed-42 training entry point uses `scripts/train.py --config configs/final/baseline.yaml --require-cuda`.
+
 ## 5. Outputs
 
 Each run writes `history.csv`, `last.pt`, and (from epoch 101 onward) `best.pt` under its configured output directory. Checkpoints include model, optimizer, epoch, best validation MAE+RMSE, and config.

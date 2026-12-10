@@ -1,6 +1,7 @@
 """Point-aware augmentations. Density maps are rebuilt after geometric transforms."""
 from __future__ import annotations
 
+import math
 import random
 from typing import Sequence
 
@@ -29,7 +30,10 @@ class TrainTransform:
 
         if random.random() < self.horizontal_flip_p:
             image = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-            cropped = [(self.crop_size - x, y) for x, y in cropped]
+            # Box centers use continuous image coordinates. Keep x=0 inside
+            # the half-open crop when reflection puts it on the right edge.
+            right_edge = math.nextafter(float(self.crop_size), 0.0)
+            cropped = [(min(self.crop_size - x, right_edge), y) for x, y in cropped]
         return image, cropped
 
 

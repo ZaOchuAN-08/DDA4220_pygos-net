@@ -1,0 +1,19 @@
+{
+  "images": 738,
+  "duplicate_image_filenames": 0,
+  "manifest_rows": 738,
+  "manifest_sha256": "e023afcbf622a31b4b0194d1b38ff854281ef1eed593d9de26905dbf08a64a10",
+  "image_sizes": {
+    "448x448": 738
+  },
+  "unreadable_images": [],
+  "annotations": 134767,
+  "annotation_sources": {
+    "LUKE": 178,
+    "JACK": 176,
+    "THOMAS": 134,
+    "MAISIE": 250
+  },
+  "manifest_matches_raw": true,
+  "invalid_coordinates": 0
+}

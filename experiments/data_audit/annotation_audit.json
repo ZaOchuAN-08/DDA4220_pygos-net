@@ -1,0 +1,261 @@
+{
+  "image_count": 738,
+  "json_unique_external_ids": 740,
+  "matched_image_annotation_ids": 738,
+  "annotation_records": 753,
+  "annotation_objects_by_export": {
+    "LUKE": {
+      "records": 178,
+      "objects": 19546
+    },
+    "MAISIE": {
+      "records": 265,
+      "objects": 46214
+    },
+    "JACK": {
+      "records": 176,
+      "objects": 11273
+    },
+    "THOMAS": {
+      "records": 134,
+      "objects": 60332
+    }
+  },
+  "unique_image_object_count_if_duplicate_source_selected": {
+    "MAISIE": 134660,
+    "LUKE": 134767
+  },
+  "proposal_reported_penguin_total": 135279,
+  "difference_from_proposal_total_by_duplicate_choice": {
+    "MAISIE": -619,
+    "LUKE": -512
+  },
+  "duplicate_external_ids": [
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x2240.y5376.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        105,
+        88
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x3584.y5376.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        35,
+        39
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x3584.y5824.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        355,
+        358
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x3584.y6272.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        89,
+        56
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4032.y5376.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        0,
+        16
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4032.y5824.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        305,
+        288
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4032.y6272.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        513,
+        541
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4032.y6720.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        239,
+        260
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4480.y5376.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        120,
+        75
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4480.y5824.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        244,
+        224
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4480.y6272.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        508,
+        530
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4480.y6720.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        137,
+        123
+      ],
+      "annotations_identical": false
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4928.y4928.png",
+      "sources": [
+        "LUKE",
+        "MAISIE"
+      ],
+      "counts": [
+        55,
+        0
+      ],
+      "annotations_identical": false
+    }
+  ],
+  "orphan_annotation_ids": [
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4928.y4032.png",
+      "sources": [
+        "MAISIE"
+      ]
+    },
+    {
+      "external_id": "Bas2019_01c_003~030_rg.chop.x4928.y4480.png",
+      "sources": [
+        "MAISIE"
+      ]
+    }
+  ],
+  "images_without_annotation": [],
+  "note": "Duplicate annotations are not silently merged. Resolve them explicitly before creating the training manifest.",
+  "raw_objects": 137365,
+  "unparsed_objects": 0,
+  "raw_out_of_bounds_centers": 0,
+  "raw_exact_repeated_centers": 46,
+  "orphan_point_count": 0,
+  "selected_overlap_source": "LUKE",
+  "source_files": {
+    "Jack.zip": {
+      "md5": "9a5de545c2641620a7d5e876719a2b0f",
+      "matches_published_bytes": true,
+      "matches_published_after_lf_normalization": true
+    },
+    "JACK_export-2021-08-02T07_51_56.733Z.json": {
+      "md5": "3ad2c08ca19db525372b2b5a989a0910",
+      "matches_published_bytes": false,
+      "matches_published_after_lf_normalization": true
+    },
+    "Luke.zip": {
+      "md5": "736eb8fd285d57de1a5849446d115f62",
+      "matches_published_bytes": true,
+      "matches_published_after_lf_normalization": true
+    },
+    "LUKE_export-2021-08-02T07_53_50.740Z.json": {
+      "md5": "8909852deb609c51659c3d696dba437c",
+      "matches_published_bytes": false,
+      "matches_published_after_lf_normalization": true
+    },
+    "Maisie.zip": {
+      "md5": "57f9647f47485a2aa42cefaae07a79ad",
+      "matches_published_bytes": true,
+      "matches_published_after_lf_normalization": true
+    },
+    "MAISIE_export-2021-08-02T07_54_34.637Z.json": {
+      "md5": "565e8a62b730b430183b0f3b026d1e58",
+      "matches_published_bytes": false,
+      "matches_published_after_lf_normalization": true
+    },
+    "Thomas.zip": {
+      "md5": "3cb13e2eef603ff7075c5f9eb3d9620f",
+      "matches_published_bytes": true,
+      "matches_published_after_lf_normalization": true
+    },
+    "THOMAS_export-2021-08-02T07_52_31.079Z.json": {
+      "md5": "c003d85e8a447f5b8854290ac3fb3f7f",
+      "matches_published_bytes": false,
+      "matches_published_after_lf_normalization": true
+    }
+  },
+  "selected_luke_total": 134767,
+  "total_range_if_one_available_record_per_image": [
+    134566,
+    134861
+  ],
+  "selected_exact_repeated_centers": 45
+}

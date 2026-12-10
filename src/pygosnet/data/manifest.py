@@ -7,6 +7,12 @@ from collections import defaultdict
 from pathlib import Path
 
 
+def list_image_paths(image_root: Path):
+    return sorted((path for path in image_root.rglob("*.png") if path.is_file()
+                   and not path.name.startswith("._") and "__MACOSX" not in path.parts),
+                  key=Path.as_posix)
+
+
 def load_labelbox_exports(annotation_dir: Path):
     grouped = defaultdict(list)
     for path in sorted(annotation_dir.glob("*.json")):
@@ -48,7 +54,6 @@ def audit_dataset(image_paths, annotation_dir: Path):
     image_by_name = {p.name: p for p in image_paths}
     duplicate_rows, orphan_rows, missing_rows = [], [], []
     unique_annotation_count = 0
-    source_summary = defaultdict(lambda: {"records": 0, "objects": 0})
     source_summary = defaultdict(lambda: {"records": 0, "objects": 0})
     for external_id, records in sorted(grouped.items()):
         for rec in records:
