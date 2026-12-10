@@ -35,7 +35,9 @@ python scripts/train.py --config configs/final/baseline.yaml --require-cuda
 python scripts/train.py --config configs/final/baseline.yaml --require-cuda --resume experiments/final/baseline/seed_42/last.pt
 ```
 
-Use `--stop-after N` to pause after epoch N while preserving the configured total budget. For a separate debug run, use `--epochs 2 --output-dir outputs/final-baseline-smoke`. Debug runs before the checkpoint selection window produce `last.pt`. Model initialization uses torchvision's VGG-19 weights on the first run. `TORCH_HOME` can point to an existing Torch weight cache.
+Verify B's shared weights independently with `python scripts/prepare_initial_weights.py --output initialization/shared_init_seed42.pt --verify-only`. The seed-42 Final configuration checks the artifact's SHA-256 from `common_training.yaml` and the model loads the bundled VGG-19 ImageNet weights from that artifact. With additional seeds, use a matching artifact and digest for each seed.
+
+Use `--stop-after N` to pause after epoch N while preserving the configured total budget. For a separate debug run, use `--epochs 2 --output-dir outputs/final-baseline-smoke`. Debug runs before the checkpoint selection window produce `last.pt`.
 
 Use `experiments/final/baseline/seed_42/history.csv` to inspect learning rate, training loss components, validation MAE and RMSE, and per-epoch runtime. Check `run_metadata.json` for software versions, hardware, Git state, and input hashes. Use `config.yaml` for the resolved training configuration. Compare `best.pt` and `last.pt` using the checkpoint epoch and the corresponding CSV rows.
 

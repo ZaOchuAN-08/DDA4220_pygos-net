@@ -11,3 +11,6 @@ __pycache__/
 venv/
 .env
 .DS_Store
+
+# Fixed, untrained shared initialization for the final ablation
+!/initialization/shared_init_seed42.pt
