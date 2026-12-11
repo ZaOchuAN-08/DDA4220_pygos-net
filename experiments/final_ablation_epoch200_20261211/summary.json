@@ -1,0 +1,206 @@
+{
+  "commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+  "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+  "manifest_sha256": {
+    "train_manifest": "a74f3c6c5e12c3458f7956556e2d273baaf53145dfb537979dcaefab22cc6a77",
+    "val_manifest": "a3485935ac9cbd0879196648e74c494dacd74c75a2b8ddf714b1d4a7cc062358",
+    "test_manifest": "ee394077e247610e5cf2986b9f2f72a09bd3084c4705bf84e474d0249fb543a9"
+  },
+  "device": "cuda",
+  "seed": 42,
+  "batch_size": 1,
+  "epochs": 200,
+  "selection_start_epoch": 1,
+  "selection_criterion": "minimum validation MAE + RMSE; earlier epoch breaks ties",
+  "test_evaluated": false,
+  "runs": [
+    {
+      "model": "Baseline",
+      "directory": "outputs/cuda_200x4_5933b6d_20261211_124237/baseline",
+      "best": {
+        "best_epoch": 150,
+        "mae": 18.49943383262582,
+        "rmse": 39.253496208901794,
+        "selection_score": 57.75293004152761
+      },
+      "epoch_200": {
+        "train_loss": 0.0343225859105587,
+        "val_mae": 21.21899679966577,
+        "val_rmse": 52.41767564393527,
+        "selection_score": 73.63667244360104
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.03466091491281986,
+          "sd": 0.0014808161006103337,
+          "min": 0.03228326514363289,
+          "max": 0.03858184069395065
+        },
+        "val_mae": {
+          "mean": 25.22971661090468,
+          "sd": 3.6973562576966468,
+          "min": 19.73442249612449,
+          "max": 32.497320521163616
+        },
+        "val_rmse": {
+          "mean": 54.22842210041119,
+          "sd": 10.618942896780357,
+          "min": 39.83454233863786,
+          "max": 87.60385412554136
+        },
+        "selection_score": {
+          "mean": 79.45813871131587,
+          "sd": 13.778401015660478,
+          "min": 59.568964834762355,
+          "max": 120.10117464670498
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "a083f919346da870413128ef5fab405c473f43fe69dd950eb873ccda1ce5912e",
+        "last.pt": "2522f04e8b8b2a5095d140e5e603d4cbeb43abda0ebcdbfba556856fd159aebe"
+      }
+    },
+    {
+      "model": "+DCB",
+      "directory": "outputs/cuda_200x4_5933b6d_20261211_124237/plus_dcb",
+      "best": {
+        "best_epoch": 189,
+        "mae": 20.295458730361233,
+        "rmse": 38.35991957676787,
+        "selection_score": 58.655378307129105
+      },
+      "epoch_200": {
+        "train_loss": 0.034464091062545776,
+        "val_mae": 22.435585562496968,
+        "val_rmse": 51.90508523780333,
+        "selection_score": 74.3406708003003
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.03403607811778784,
+          "sd": 0.001390298886014944,
+          "min": 0.031992170959711075,
+          "max": 0.03666472062468529
+        },
+        "val_mae": {
+          "mean": 24.75243374037314,
+          "sd": 3.848411305701284,
+          "min": 19.7293792779315,
+          "max": 35.46294974872511
+        },
+        "val_rmse": {
+          "mean": 52.70287888534221,
+          "sd": 11.80912890387993,
+          "min": 38.35991957676787,
+          "max": 93.64026013545954
+        },
+        "selection_score": {
+          "mean": 77.45531262571535,
+          "sd": 15.199392871682187,
+          "min": 58.655378307129105,
+          "max": 129.10320988418465
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "c8ac6a31147f6c06b912360f05d3822e2d3c37f86346da3582d44fe9c04396ac",
+        "last.pt": "0b60e67fc97c1ab03a17d4ccb888ea923ab5915aca55fdd1bf6b881cc9bc6c8c"
+      }
+    },
+    {
+      "model": "+HN",
+      "directory": "outputs/cuda_200x4_5933b6d_20261211_124237/plus_hardneg",
+      "best": {
+        "best_epoch": 62,
+        "mae": 20.647840127910246,
+        "rmse": 40.29900841237854,
+        "selection_score": 60.946848540288784
+      },
+      "epoch_200": {
+        "train_loss": 0.033250220119953156,
+        "val_mae": 22.229934522346273,
+        "val_rmse": 53.46275389014512,
+        "selection_score": 75.69268841249139
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.034712758474051954,
+          "sd": 0.0016720954009944436,
+          "min": 0.03193788602948189,
+          "max": 0.038422632962465286
+        },
+        "val_mae": {
+          "mean": 26.849661275004483,
+          "sd": 7.729803865839892,
+          "min": 20.524524013575626,
+          "max": 56.47529882539625
+        },
+        "val_rmse": {
+          "mean": 55.334979675564504,
+          "sd": 12.515730997007157,
+          "min": 41.499925297687206,
+          "max": 90.40320838029538
+        },
+        "selection_score": {
+          "mean": 82.18464095056899,
+          "sd": 19.219213373656558,
+          "min": 62.50921026743258,
+          "max": 143.05449961888542
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "b986b146790174ada7eb7f18fd68db8d814b34a702b4a8cdb3b2a76cfadfaf4c",
+        "last.pt": "a1be79ee68bceb2e41eded58ea20acb22a94425c8295cec9abc303bda73f664d"
+      }
+    },
+    {
+      "model": "Full",
+      "directory": "outputs/cuda_200x4_5933b6d_20261211_124237/pygos_net",
+      "best": {
+        "best_epoch": 93,
+        "mae": 18.372155264632344,
+        "rmse": 38.52309036443072,
+        "selection_score": 56.89524562906307
+      },
+      "epoch_200": {
+        "train_loss": 0.032293930649757385,
+        "val_mae": 24.902842209967847,
+        "val_rmse": 57.755696740459584,
+        "selection_score": 82.65853895042743
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.03406493905931711,
+          "sd": 0.0016453587531598862,
+          "min": 0.030760999768972397,
+          "max": 0.037315141409635544
+        },
+        "val_mae": {
+          "mean": 25.950614074132186,
+          "sd": 4.562266657363969,
+          "min": 21.01987463082761,
+          "max": 39.95043884483102
+        },
+        "val_rmse": {
+          "mean": 54.789751013349004,
+          "sd": 11.305900052142645,
+          "min": 41.76114701971673,
+          "max": 88.60261449525844
+        },
+        "selection_score": {
+          "mean": 80.7403650874812,
+          "sd": 15.310432884348204,
+          "min": 64.44706321632266,
+          "max": 122.39007585691488
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "71566464a697d32e60aac84423f631109b982bd0b1522d905148022a56c126da",
+        "last.pt": "324cdaf5b2b3899711bfa74494b2bf0508dbd61cd51c8bd0bef24e738fa9582e"
+      }
+    }
+  ]
+}

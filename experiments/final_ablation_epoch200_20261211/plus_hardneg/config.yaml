@@ -1,0 +1,45 @@
+seed: 42
+deterministic: true
+shared_initialization: initialization/shared_init_seed42.pt
+shared_initialization_sha256: 55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3
+data:
+  train_manifest: data/splits/train.jsonl
+  val_manifest: data/splits/val.jsonl
+  test_manifest: data/splits/test.jsonl
+  crop_size: 256
+  sigma: 4.0
+  stride: 8
+  support_threshold: 0.001
+  num_workers: 0
+  pin_memory: true
+training:
+  epochs: 200
+  batch_size: 1
+  lr: 1.0e-05
+  weight_decay: 0.0001
+  selection_start_epoch: 1
+  grad_clip_norm: null
+model:
+  class_path: pygosnet.models.pygosnet.PygosNet
+  kwargs:
+    pretrained: false
+    use_dcb: false
+loss:
+  class_path: pygosnet.losses.combined.CombinedLoss
+  kwargs:
+    lambda_seg: 0.1
+    lambda_bg: 0.05
+    num_scales: 3
+    ssim_data_range: 1.0
+    foreground_weight: 1.0
+    background_weight: 1.0
+    rho: 0.1
+    eta: 0.5
+    tolerance_margin: 1
+    use_hard_negative: true
+output_dir: outputs/cuda_200x4_5933b6d_20261211_124237/plus_hardneg
+data_sha256:
+  train_manifest: a74f3c6c5e12c3458f7956556e2d273baaf53145dfb537979dcaefab22cc6a77
+  val_manifest: a3485935ac9cbd0879196648e74c494dacd74c75a2b8ddf714b1d4a7cc062358
+  test_manifest: ee394077e247610e5cf2986b9f2f72a09bd3084c4705bf84e474d0249fb543a9
+initialization_sha256: 55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3
