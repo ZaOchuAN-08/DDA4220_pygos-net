@@ -53,6 +53,10 @@ HN 在真值支持区和容差边界之外惩罚原始密度。+HN 将远背景�
 
 [逐图误差与门控分解图](l3/l3-error-and-gate.png) · [12 张逐图数据](l3/l3-per-image.csv) · [全部密度图和掩膜](l3/cases/) · [L3-11](l3/cases/L3-11.png) · [L3-07](l3/cases/L3-07.png) · [L3-08](l3/cases/L3-08.png)
 
+## Seed 43 的 Baseline 与 Full 补充验证
+
+同一验证集上，Full 的最佳 MAE + RMSE 在 seed 42 为 56.90（Baseline 57.75），在 seed 43 为 57.67（Baseline 60.24）。Seed 43 的 L3 RMSE 从 107.83 降到 93.78，L3-11 约占该层平方误差净降幅的 92.5%。固定检查点并从统计中去掉这张图后，Full 的 L3 RMSE 仍略低，seed 43 的整体总分排序则翻转。 [两个 seed 的整体、L1–L4 指标和逐图分析](seed43/README.md)
+
 ## 附录 · 调参实验记录
 
 分数为验证 MAE + RMSE。历史 200 轮日志的前 50 轮与独立的 50 轮试验分别标记。背景特征保留系数的训练对照中，内部和最终门控阈值均固定为 0.50。 [逐轮数据](tuning/curves.csv) · [每组汇总](tuning/run-summary.csv)
