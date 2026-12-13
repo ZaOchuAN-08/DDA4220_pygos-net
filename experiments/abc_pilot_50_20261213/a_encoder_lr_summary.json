@@ -1,0 +1,140 @@
+[
+  {
+    "model": "Baseline",
+    "epochs": 50,
+    "seed": 42,
+    "optimizer_param_groups": [
+      {
+        "name": "encoder",
+        "lr": 3e-06,
+        "weight_decay": 0.0001,
+        "parameter_count": 20024384
+      },
+      {
+        "name": "other",
+        "lr": 1e-05,
+        "weight_decay": 0.0001,
+        "parameter_count": 2950146
+      }
+    ],
+    "trial": {
+      "best_epoch": 45,
+      "val_mae": 22.39051572182407,
+      "val_rmse": 43.071047971974245,
+      "best_score": 65.46156369379831,
+      "epochs_31_50_mean": 93.43241165125765,
+      "epochs_31_50_sample_sd": 17.5356817468489
+    },
+    "historical_control_epochs_1_50": {
+      "best_epoch": 34,
+      "val_mae": 20.155434845245047,
+      "val_rmse": 42.50202347932147,
+      "best_score": 62.65745832456652,
+      "epochs_31_50_mean": 94.91294602821765,
+      "epochs_31_50_sample_sd": 27.299350856418773
+    },
+    "trial_minus_control": {
+      "best_score": 2.8041053692317917,
+      "epochs_31_50_mean": -1.4805343769599943,
+      "epochs_31_50_sample_sd": -9.763669109569872
+    },
+    "trial_environment": {
+      "git_commit": "a9e700b747dd5e1b307eec44382b4c3b7bdf5afa",
+      "git_dirty": true,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "cuda": "12.4"
+    },
+    "control_environment": {
+      "git_commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+      "git_dirty": false,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.14.1+cu126",
+      "cuda": "12.6"
+    },
+    "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+    "checkpoints": {
+      "best.pt": {
+        "epoch": 45,
+        "path": "outputs/abc_pilot_50/a_encoder_lr_baseline/best.pt",
+        "sha256": "177668a367622886381f4dcea1bd15a85148d0b9af7c67c8ba031318baefd728"
+      },
+      "last.pt": {
+        "epoch": 50,
+        "path": "outputs/abc_pilot_50/a_encoder_lr_baseline/last.pt",
+        "sha256": "ebe3e206fa307013b28562d610e41e184e1b010b7e5ff543b2d6f1ae3f0eaf57"
+      }
+    },
+    "run_dir": "outputs/abc_pilot_50/a_encoder_lr_baseline",
+    "control_dir": "experiments/final_ablation_epoch200_20261211/baseline"
+  },
+  {
+    "model": "Full",
+    "epochs": 50,
+    "seed": 42,
+    "optimizer_param_groups": [
+      {
+        "name": "encoder",
+        "lr": 3e-06,
+        "weight_decay": 0.0001,
+        "parameter_count": 20024384
+      },
+      {
+        "name": "other",
+        "lr": 1e-05,
+        "weight_decay": 0.0001,
+        "parameter_count": 4917122
+      }
+    ],
+    "trial": {
+      "best_epoch": 45,
+      "val_mae": 21.949788817804155,
+      "val_rmse": 44.681836920017545,
+      "best_score": 66.63162573782171,
+      "epochs_31_50_mean": 96.37191268192804,
+      "epochs_31_50_sample_sd": 17.205274130372157
+    },
+    "historical_control_epochs_1_50": {
+      "best_epoch": 47,
+      "val_mae": 22.370373576063,
+      "val_rmse": 42.321174624656464,
+      "best_score": 64.69154820071947,
+      "epochs_31_50_mean": 96.03001280176159,
+      "epochs_31_50_sample_sd": 21.22613935116675
+    },
+    "trial_minus_control": {
+      "best_score": 1.9400775371022405,
+      "epochs_31_50_mean": 0.34189988016645145,
+      "epochs_31_50_sample_sd": -4.020865220794594
+    },
+    "trial_environment": {
+      "git_commit": "a9e700b747dd5e1b307eec44382b4c3b7bdf5afa",
+      "git_dirty": true,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "cuda": "12.4"
+    },
+    "control_environment": {
+      "git_commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+      "git_dirty": false,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.14.1+cu126",
+      "cuda": "12.6"
+    },
+    "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+    "checkpoints": {
+      "best.pt": {
+        "epoch": 45,
+        "path": "outputs/abc_pilot_50/a_encoder_lr_full/best.pt",
+        "sha256": "b8891e18ca4c898b9b9cb6b3816ac1fc3d5b5d108544b9dece32e39320c0e1fe"
+      },
+      "last.pt": {
+        "epoch": 50,
+        "path": "outputs/abc_pilot_50/a_encoder_lr_full/last.pt",
+        "sha256": "8160646ee8d33c4fdabba5d0f47b051ca5d02e81fe43da20d331e7a35d8a2d24"
+      }
+    },
+    "run_dir": "outputs/abc_pilot_50/a_encoder_lr_full",
+    "control_dir": "experiments/final_ablation_epoch200_20261211/pygos_net"
+  }
+]

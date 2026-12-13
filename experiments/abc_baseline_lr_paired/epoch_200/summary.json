@@ -1,0 +1,79 @@
+{
+  "epochs": 200,
+  "seed": 42,
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "python": "3.13.16",
+    "numpy": "2.5.4",
+    "torchvision": "0.21.0+cu124",
+    "manifest_sha256": {
+      "train_manifest": "42e5481100575400e97f3a8fd26b3ac061ab98cebe2b54f93b141b11335e1071",
+      "val_manifest": "cf23eba329ffcc3cc46760bcae6880972cc195da9ca6964398c0b9b34879a3f0",
+      "test_manifest": "e6c9975d7c1f376ef3c85ef05a6680841bb9af99aa846ef704da14868cef3e04"
+    },
+    "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3"
+  },
+  "runs": {
+    "control": {
+      "best_epoch": 189,
+      "best_score": 58.68852289169299,
+      "best_mae": 19.972986044540797,
+      "best_rmse": 38.715536847152194,
+      "previous_20_mean": 77.69395057349679,
+      "last_20_mean": 80.36908719922225,
+      "last_20_sample_sd": 13.836018508609895,
+      "last_20_change_pct": 3.443172352517765
+    },
+    "tuned": {
+      "best_epoch": 136,
+      "best_score": 59.97158281396458,
+      "best_mae": 19.887935536364985,
+      "best_rmse": 40.083647277599596,
+      "previous_20_mean": 74.59959806561687,
+      "last_20_mean": 74.28581636011789,
+      "last_20_sample_sd": 11.378103468334988,
+      "last_20_change_pct": -0.4206211744237298
+    }
+  },
+  "decision": {
+    "extend_to_200": false,
+    "relative_pct_tuned_vs_control": {
+      "best_score": 2.186219483900498,
+      "last_20_mean": -7.569167513405861
+    },
+    "screening_reasons": [
+      "Best score and late mean do not favor the same learning rate"
+    ],
+    "preferred_in_this_seed": null,
+    "scope": "Single seed and one model. Thresholds are pilot decision rules, not significance tests."
+  },
+  "checkpoints": {
+    "control": {
+      "best.pt": {
+        "epoch": 189,
+        "sha256": "c97bbb36a404ec4d68d484727548f13919c709c418564fa91cf4087b7593f76a",
+        "path": "outputs/abc_baseline_lr_paired/epoch_200_weights/control/best.pt"
+      },
+      "last.pt": {
+        "epoch": 200,
+        "sha256": "f9c621f4752b1195dd76ce3b3efbea5b140ab60b4f615a25e3d9ded068bc77cc",
+        "path": "outputs/abc_baseline_lr_paired/epoch_200_weights/control/last.pt"
+      }
+    },
+    "tuned": {
+      "best.pt": {
+        "epoch": 136,
+        "sha256": "9890bdc568b47fb17e52a6c5fae93691d0deec792fc59a120171a67a61fb1817",
+        "path": "outputs/abc_baseline_lr_paired/epoch_200_weights/tuned/best.pt"
+      },
+      "last.pt": {
+        "epoch": 200,
+        "sha256": "6dfef556e60271f7f28a6a5611dd88d6b3fa87b1b7c26f4b4c69ad042d56ebee",
+        "path": "outputs/abc_baseline_lr_paired/epoch_200_weights/tuned/last.pt"
+      }
+    }
+  }
+}

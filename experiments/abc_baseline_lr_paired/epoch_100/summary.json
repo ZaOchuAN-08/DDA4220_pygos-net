@@ -1,0 +1,81 @@
+{
+  "epochs": 100,
+  "seed": 42,
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "python": "3.13.16",
+    "numpy": "2.5.4",
+    "torchvision": "0.21.0+cu124",
+    "manifest_sha256": {
+      "train_manifest": "42e5481100575400e97f3a8fd26b3ac061ab98cebe2b54f93b141b11335e1071",
+      "val_manifest": "cf23eba329ffcc3cc46760bcae6880972cc195da9ca6964398c0b9b34879a3f0",
+      "test_manifest": "e6c9975d7c1f376ef3c85ef05a6680841bb9af99aa846ef704da14868cef3e04"
+    },
+    "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3"
+  },
+  "runs": {
+    "control": {
+      "best_epoch": 79,
+      "best_score": 60.891042594397575,
+      "best_mae": 19.68094839298562,
+      "best_rmse": 41.210094201411955,
+      "previous_20_mean": 90.80853980725068,
+      "last_20_mean": 79.54824628527594,
+      "last_20_sample_sd": 14.149608095397191,
+      "last_20_change_pct": -12.40003808658936
+    },
+    "tuned": {
+      "best_epoch": 93,
+      "best_score": 63.582280812179874,
+      "best_mae": 20.836603045463562,
+      "best_rmse": 42.74567776671631,
+      "previous_20_mean": 79.45218300401545,
+      "last_20_mean": 75.69717041276984,
+      "last_20_sample_sd": 10.2301062181867,
+      "last_20_change_pct": -4.726128910839167
+    }
+  },
+  "decision": {
+    "extend_to_200": true,
+    "relative_pct_tuned_vs_control": {
+      "best_score": 4.419760449347132,
+      "last_20_mean": -4.841182618527339
+    },
+    "screening_reasons": [
+      "control: last-20 mean shifted -12.40% versus the prior 20",
+      "tuned: best score is in the last 10 epochs",
+      "Best score and late mean do not favor the same learning rate"
+    ],
+    "preferred_in_this_seed": null,
+    "scope": "Single seed and one model. Thresholds are pilot decision rules, not significance tests."
+  },
+  "checkpoints": {
+    "control": {
+      "best.pt": {
+        "epoch": 79,
+        "sha256": "698723d395f49bda364b3cf034884c5c16b343f9449821a14ec62a353cc8d16b",
+        "path": "outputs/abc_baseline_lr_paired/epoch_100_weights/control/best.pt"
+      },
+      "last.pt": {
+        "epoch": 100,
+        "sha256": "c7e528bc79f8cba3ce6535d65e511205dc3870d2b4de09a70dbecd68582cd70b",
+        "path": "outputs/abc_baseline_lr_paired/epoch_100_weights/control/last.pt"
+      }
+    },
+    "tuned": {
+      "best.pt": {
+        "epoch": 93,
+        "sha256": "77e71f5b758502688eb0d5b157ad1aebaad927dd90a4654b19b94c7d46317681",
+        "path": "outputs/abc_baseline_lr_paired/epoch_100_weights/tuned/best.pt"
+      },
+      "last.pt": {
+        "epoch": 100,
+        "sha256": "93f29ae87a73f741619bb2e65a20fc3f2a0e3b0aa1e46f963057d52597bebb3a",
+        "path": "outputs/abc_baseline_lr_paired/epoch_100_weights/tuned/last.pt"
+      }
+    }
+  }
+}

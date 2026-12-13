@@ -6,6 +6,7 @@ import argparse
 import importlib
 import importlib.metadata
 import json
+import math
 import platform
 import random
 import subprocess
@@ -50,6 +51,26 @@ def load_config(path):
         base = yaml.safe_load((path.parent / common).read_text(encoding="utf-8"))
         config = merge_config(base, config)
     return config
+
+
+def build_optimizer(model, config):
+    lr = float(config["lr"])
+    weight_decay = float(config["weight_decay"])
+    if config.get("encoder_lr") is None:
+        return torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+
+    encoder_lr = float(config["encoder_lr"])
+    if not math.isfinite(encoder_lr) or encoder_lr < 0:
+        raise ValueError("training.encoder_lr must be finite and non-negative")
+    encoder = list(model.encoder.parameters())
+    encoder_ids = {id(parameter) for parameter in encoder}
+    other = [parameter for parameter in model.parameters() if id(parameter) not in encoder_ids]
+    if not encoder or not other:
+        raise ValueError("training.encoder_lr requires encoder and non-encoder parameters")
+    return torch.optim.Adam([
+        {"name": "encoder", "params": encoder, "lr": encoder_lr},
+        {"name": "other", "params": other, "lr": lr},
+    ], lr=lr, weight_decay=weight_decay)
 
 
 def git_output(root, *args):
@@ -153,8 +174,7 @@ def main():
     criterion = loss_cls(**config["loss"].get("kwargs", {})).to(device)
     if final_run:
         seed_everything(seed, deterministic)
-    optimizer = torch.optim.Adam(model.parameters(), lr=float(config["training"]["lr"]),
-                                 weight_decay=float(config["training"]["weight_decay"]))
+    optimizer = build_optimizer(model, config["training"])
     train_loader, val_loader = build_loaders(config, root)
     trainer = Trainer(model, criterion, optimizer, device, run_dir,
                       selection_start_epoch=int(config["training"]["selection_start_epoch"]),
@@ -166,15 +186,27 @@ def main():
     if args.resume:
         saved = trainer.resume(args.resume)
         if final_run:
+            saved_config = saved["config"]
+            saved_training = saved_config.get("training", {})
+            # The training entry point uses constant learning rates, so raising
+            # the stopping budget does not change the optimizer or RNG schedule.
+            if args.epochs is not None and epochs > int(saved_training.get("epochs", epochs)):
+                saved_config = {**saved_config, "training": {**saved_training, "epochs": epochs}}
             for key in ("seed", "data", "data_sha256", "training", "model", "loss", "initialization_sha256"):
-                if config[key] != saved["config"].get(key):
+                if config[key] != saved_config.get(key):
                     parser.error(f"Resume configuration differs from checkpoint at {key}")
         if stop < trainer.start_epoch:
             parser.error(f"Target epoch {stop} is already complete")
     if final_run:
+        if config["training"].get("encoder_lr") is not None:
+            metadata["optimizer_param_groups"] = [
+                {"name": group["name"], "lr": group["lr"], "weight_decay": group["weight_decay"],
+                 "parameter_count": sum(parameter.numel() for parameter in group["params"])}
+                for group in optimizer.param_groups
+            ]
         config_path = run_dir / "config.yaml"
         metadata_path = run_dir / "run_metadata.json"
-        if not args.resume or not config_path.exists():
+        if not args.resume or not config_path.exists() or config != saved["config"]:
             config_path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
         if args.resume and metadata_path.exists():
             original = json.loads(metadata_path.read_text(encoding="utf-8"))
