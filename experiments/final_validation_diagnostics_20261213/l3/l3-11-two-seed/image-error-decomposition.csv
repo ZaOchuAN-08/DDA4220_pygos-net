@@ -1,0 +1,5 @@
+﻿seed,variant,epoch,true_density_mass,raw_count,masked_count,signed_error,mask_coverage_pct,true_mass_excluded_by_mask,retained_support_density_deficit,retained_support_density_excess,retained_support_signed_error,retained_zero_truth_mass
+42,Baseline,150,963.0,793.32928,689.93004,-273.06996,57.62117,19.7275,319.56562,65.04458,-254.52104,1.17858
+42,Full,93,963.0,742.50569,674.36117,-288.63883,56.09056,27.08799,328.75819,65.56202,-263.19617,1.64534
+43,Baseline,46,963.0,712.19295,647.42228,-315.57772,56.69643,21.42283,353.22835,56.8823,-296.34605,2.19116
+43,Full,146,963.0,753.77136,701.95815,-261.04185,57.33418,23.52759,302.84805,62.13949,-240.70856,3.1943
