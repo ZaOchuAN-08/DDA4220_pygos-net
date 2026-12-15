@@ -1,0 +1,213 @@
+{
+  "commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+  "initialization_sha256": "a28f5c7ebe42048d5d5225fc294720a2b00b9382ef3fe6c678329dc0e58f2418",
+  "manifest_sha256": {
+    "train_manifest": "a74f3c6c5e12c3458f7956556e2d273baaf53145dfb537979dcaefab22cc6a77",
+    "val_manifest": "a3485935ac9cbd0879196648e74c494dacd74c75a2b8ddf714b1d4a7cc062358"
+  },
+  "device": "cuda",
+  "seed": 44,
+  "batch_size": 1,
+  "epochs": 200,
+  "selection_start_epoch": 1,
+  "selection_criterion": "minimum validation MAE + RMSE; earlier epoch breaks ties",
+  "test_evaluated": false,
+  "runs": [
+    {
+      "model": "Baseline",
+      "directory": "outputs/multiseed_200/runs/seed44/baseline",
+      "best": {
+        "best_epoch": 186,
+        "mae": 19.77731797078701,
+        "rmse": 39.722895107922206,
+        "selection_score": 59.500213078709216
+      },
+      "epoch_200": {
+        "train_loss": 0.033036552369594574,
+        "val_mae": 25.88656695309567,
+        "val_rmse": 62.423953644088414,
+        "selection_score": 88.31052059718408
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.03428455833345652,
+          "sd": 0.0017278764970952818,
+          "min": 0.03168243169784546,
+          "max": 0.038295596837997437
+        },
+        "val_mae": {
+          "mean": 26.655539142006166,
+          "sd": 4.958644462915669,
+          "min": 19.77731797078701,
+          "max": 41.47853872006478
+        },
+        "val_rmse": {
+          "mean": 58.87836947983642,
+          "sd": 11.192563143157415,
+          "min": 39.722895107922206,
+          "max": 87.43434940019769
+        },
+        "selection_score": {
+          "mean": 85.53390862184258,
+          "sd": 15.487503476651383,
+          "min": 59.500213078709216,
+          "max": 121.88030275954029
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "52d9cccebcfe2303f5b34488535e8eaaee16cf89e6969a00c7903c53108f0b9e",
+        "last.pt": "aafb5e3cbf5d211d147373cf09a1644726bb2a66a95a8bff72948a6e83a31b33"
+      },
+      "commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+      "git_dirty": false
+    },
+    {
+      "model": "+DCB",
+      "directory": "outputs/multiseed_200/runs/seed44/plus_dcb",
+      "best": {
+        "best_epoch": 91,
+        "mae": 21.452369947956033,
+        "rmse": 43.475856455234634,
+        "selection_score": 64.92822640319066
+      },
+      "epoch_200": {
+        "train_loss": 0.032742179930210114,
+        "val_mae": 22.79873932877632,
+        "val_rmse": 50.156485007750774,
+        "selection_score": 72.9552243365271
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.03346625044941902,
+          "sd": 0.0015049371700415451,
+          "min": 0.031599946320056915,
+          "max": 0.037750788033008575
+        },
+        "val_mae": {
+          "mean": 26.37505491788767,
+          "sd": 4.586526659753085,
+          "min": 21.56624522437788,
+          "max": 41.52375029905202
+        },
+        "val_rmse": {
+          "mean": 57.1263389273953,
+          "sd": 9.907717442163067,
+          "min": 48.25067427846701,
+          "max": 85.05317876929082
+        },
+        "selection_score": {
+          "mean": 83.50139384528298,
+          "sd": 13.823476139920023,
+          "min": 70.95361843183858,
+          "max": 117.83230155380159
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "dbee86e293601b1f38b93e4590e04a79d1d393c0178a2de18e0c09d350ee3aec",
+        "last.pt": "5d9707b271f9ee13455d18c1b567cf9e00ac8c90294d3cd49404b293dde9605d"
+      },
+      "commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+      "git_dirty": false
+    },
+    {
+      "model": "+HN",
+      "directory": "outputs/multiseed_200/runs/seed44/plus_hardneg",
+      "best": {
+        "best_epoch": 80,
+        "mae": 20.117108947099887,
+        "rmse": 39.563438404883556,
+        "selection_score": 59.68054735198344
+      },
+      "epoch_200": {
+        "train_loss": 0.0331113338470459,
+        "val_mae": 26.160745522543177,
+        "val_rmse": 57.86946509488177,
+        "selection_score": 84.03021061742494
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.03458459936082363,
+          "sd": 0.00198262721719821,
+          "min": 0.03236180543899536,
+          "max": 0.040741655975580215
+        },
+        "val_mae": {
+          "mean": 26.89402209382555,
+          "sd": 3.998960457088324,
+          "min": 22.008120054251528,
+          "max": 39.35754633909219
+        },
+        "val_rmse": {
+          "mean": 58.36644286018225,
+          "sd": 7.900337283511194,
+          "min": 42.27213370378415,
+          "max": 71.9184845163953
+        },
+        "selection_score": {
+          "mean": 85.2604649540078,
+          "sd": 11.21429927491728,
+          "min": 64.28025375803568,
+          "max": 111.27603085548748
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "a360a3cf0dc1340e3d2981b3d6d60ad92343545a452c8efe107fdaa66e79af24",
+        "last.pt": "f8bbb0e9395c2f221a255fe0ed62bb6e2a00a4c085242c2541fb313f233d1d77"
+      },
+      "commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+      "git_dirty": false
+    },
+    {
+      "model": "Full",
+      "directory": "outputs/multiseed_200/runs/seed44/pygos_net",
+      "best": {
+        "best_epoch": 195,
+        "mae": 19.432955061736173,
+        "rmse": 41.42094614996359,
+        "selection_score": 60.853901211699764
+      },
+      "epoch_200": {
+        "train_loss": 0.03248545527458191,
+        "val_mae": 24.773567234816618,
+        "val_rmse": 57.37148672770117,
+        "selection_score": 82.14505396251778
+      },
+      "epochs_181_to_200": {
+        "train_loss": {
+          "mean": 0.033990032598376275,
+          "sd": 0.0013324854337520094,
+          "min": 0.03191772848367691,
+          "max": 0.03625041991472244
+        },
+        "val_mae": {
+          "mean": 25.782344595659268,
+          "sd": 4.32241115571431,
+          "min": 19.432955061736173,
+          "max": 40.06512770995702
+        },
+        "val_rmse": {
+          "mean": 57.310842723236256,
+          "sd": 8.739913461924353,
+          "min": 41.42094614996359,
+          "max": 73.89553223040788
+        },
+        "selection_score": {
+          "mean": 83.09318731889553,
+          "sd": 12.401868246064806,
+          "min": 60.853901211699764,
+          "max": 113.9606599403649
+        }
+      },
+      "resumptions": [],
+      "checkpoint_sha256": {
+        "best.pt": "517992fbe7145bac5a5de333135f67850ff6164ce2dddb1befc1ba67743d5e32",
+        "last.pt": "a082db58b5bbf1ff4ba492dfcd4204dca9f4e3754b3e91e054246d34836f0420"
+      },
+      "commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+      "git_dirty": false
+    }
+  ]
+}

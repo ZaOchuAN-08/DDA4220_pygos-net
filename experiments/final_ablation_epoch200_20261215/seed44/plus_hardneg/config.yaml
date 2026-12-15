@@ -1,0 +1,43 @@
+data:
+  crop_size: 256
+  num_workers: 0
+  pin_memory: true
+  sigma: 4.0
+  stride: 8
+  support_threshold: 0.001
+  train_manifest: data/splits/train.jsonl
+  val_manifest: data/splits/val.jsonl
+data_sha256:
+  train_manifest: a74f3c6c5e12c3458f7956556e2d273baaf53145dfb537979dcaefab22cc6a77
+  val_manifest: a3485935ac9cbd0879196648e74c494dacd74c75a2b8ddf714b1d4a7cc062358
+deterministic: true
+initialization_sha256: a28f5c7ebe42048d5d5225fc294720a2b00b9382ef3fe6c678329dc0e58f2418
+loss:
+  class_path: pygosnet.losses.combined.CombinedLoss
+  kwargs:
+    background_weight: 1.0
+    eta: 0.5
+    foreground_weight: 1.0
+    lambda_bg: 0.05
+    lambda_seg: 0.1
+    num_scales: 3
+    rho: 0.1
+    ssim_data_range: 1.0
+    tolerance_margin: 1
+    use_hard_negative: true
+model:
+  class_path: pygosnet.models.pygosnet.PygosNet
+  kwargs:
+    pretrained: false
+    use_dcb: false
+output_dir: outputs/multiseed_200/runs/seed44/plus_hardneg
+seed: 44
+shared_initialization: outputs/multiseed_200/initialization/shared_init_seed44.pt
+shared_initialization_sha256: a28f5c7ebe42048d5d5225fc294720a2b00b9382ef3fe6c678329dc0e58f2418
+training:
+  batch_size: 1
+  epochs: 200
+  grad_clip_norm: null
+  lr: 1.0e-05
+  selection_start_epoch: 1
+  weight_decay: 0.0001
