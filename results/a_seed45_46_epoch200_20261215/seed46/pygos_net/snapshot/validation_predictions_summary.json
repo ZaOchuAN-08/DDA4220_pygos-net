@@ -1,0 +1,15 @@
+{
+  "manifest": "data/splits/val.jsonl",
+  "checkpoint": "outputs/a_seed45_46/seed46/pygos_net/best.pt",
+  "device": "cuda",
+  "num_images": 146,
+  "mae_count": 19.576494020754343,
+  "rmse_count": 38.44565773359466,
+  "mean_signed_error": 5.2777106825211275,
+  "total_ground_truth_count": 23771.0,
+  "total_predicted_count": 24541.545759648085,
+  "global_count_ratio_pred_over_gt": 1.0324153699738372,
+  "segmentation_global_iou": 0.8056635531743398,
+  "mean_raw_density_sum": 297.53076976619354,
+  "note": "Count prediction is the sum of density values where segmentation probability >= 0.5, matching PygosNet.predict(). Global IoU is calculated over all validation pixels."
+}

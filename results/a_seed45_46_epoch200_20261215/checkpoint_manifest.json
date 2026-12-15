@@ -1,0 +1,81 @@
+{
+  "path_base": "repository root; weights are distributed separately",
+  "runs": [
+    {
+      "seed": 45,
+      "model": "baseline",
+      "best_epoch": 166,
+      "last_epoch": 200,
+      "snapshot": "seed45/baseline/snapshot",
+      "shared_initialization": {
+        "path": "outputs/a_seed45_46/shared_init_seed45.pt",
+        "sha256": "5c1ed45b42a36323a4a8ec42b831d688100eff834f0317f37c5c5a1b1e519cb2"
+      },
+      "best": {
+        "path": "outputs/a_seed45_46/seed45/baseline/best.pt",
+        "sha256": "6a4e80146a31ab66ddc0006c62d23d6047bffec2cb0821347399c8d6ba87b965"
+      },
+      "last": {
+        "path": "outputs/a_seed45_46/seed45/baseline/last.pt",
+        "sha256": "58cc109e698004335dc6a939191fde406ed6f08668a1bbeb1f95bcba67f47dc6"
+      }
+    },
+    {
+      "seed": 45,
+      "model": "pygos_net",
+      "best_epoch": 115,
+      "last_epoch": 200,
+      "snapshot": "seed45/pygos_net/snapshot",
+      "shared_initialization": {
+        "path": "outputs/a_seed45_46/shared_init_seed45.pt",
+        "sha256": "5c1ed45b42a36323a4a8ec42b831d688100eff834f0317f37c5c5a1b1e519cb2"
+      },
+      "best": {
+        "path": "outputs/a_seed45_46/seed45/pygos_net/best.pt",
+        "sha256": "19e96167d4346f4554c136ef2b8f1a559abebfb6a28ffa29a08cb2ef65657ef5"
+      },
+      "last": {
+        "path": "outputs/a_seed45_46/seed45/pygos_net/last.pt",
+        "sha256": "8fd3312ac4d9d907fb2ce57b61596a3bbf9abc88ae6212ed15c32fb17c24c76c"
+      }
+    },
+    {
+      "seed": 46,
+      "model": "baseline",
+      "best_epoch": 168,
+      "last_epoch": 200,
+      "snapshot": "seed46/baseline/snapshot",
+      "shared_initialization": {
+        "path": "outputs/a_seed45_46/shared_init_seed46.pt",
+        "sha256": "8f494d37618f26dea73cbd7ea11e097f0586d98985928cb02a8f900666325801"
+      },
+      "best": {
+        "path": "outputs/a_seed45_46/seed46/baseline/best.pt",
+        "sha256": "fd3e9f1cf8c7bfed53d7a60c6d30e7e50ab474bd8839de181cd144703c8d8b04"
+      },
+      "last": {
+        "path": "outputs/a_seed45_46/seed46/baseline/last.pt",
+        "sha256": "f8ce7e6bf7e9d6add8d5f5407389444e5b383ae4fad6dd62156edb916010cb05"
+      }
+    },
+    {
+      "seed": 46,
+      "model": "pygos_net",
+      "best_epoch": 62,
+      "last_epoch": 200,
+      "snapshot": "seed46/pygos_net/snapshot",
+      "shared_initialization": {
+        "path": "outputs/a_seed45_46/shared_init_seed46.pt",
+        "sha256": "8f494d37618f26dea73cbd7ea11e097f0586d98985928cb02a8f900666325801"
+      },
+      "best": {
+        "path": "outputs/a_seed45_46/seed46/pygos_net/best.pt",
+        "sha256": "b32511d94e4f172e1122c21d7119978f48dcd2bb4589e6571981a1cdf8f7e621"
+      },
+      "last": {
+        "path": "outputs/a_seed45_46/seed46/pygos_net/last.pt",
+        "sha256": "a75d2f3d52092b24abb0e799233e50bcd60dd5c7c0da15361f905d044fdd5d22"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "timezone": "Asia/Shanghai",
+  "timing_source": "history.csv epoch_seconds measures elapsed time using perf_counter",
+  "correction": "Preserve raw epoch_seconds. Exclude the listed standby-affected epochs from typical epoch time summaries. Exact active compute time for those epochs is unavailable.",
+  "confirmed_incidents": [
+    {
+      "source": "Windows System log, Microsoft-Windows-Kernel-Power events 506 and 507",
+      "standby_entered_local": "2026-12-15T11:34:25.084+08:00",
+      "final_wake_local": "2026-12-15T11:56:39.056+08:00",
+      "affected": [
+        {
+          "seed": 46,
+          "model": "baseline",
+          "epoch": 102,
+          "logged_seconds": 1418.7536
+        },
+        {
+          "seed": 46,
+          "model": "pygos_net",
+          "epoch": 83,
+          "logged_seconds": 1504.9383
+        }
+      ]
+    },
+    {
+      "source": "Windows System log, Microsoft-Windows-Kernel-Power events 506 and 507",
+      "standby_entered_local": "2026-12-15T13:55:55.013+08:00",
+      "final_wake_local": "2026-12-15T15:01:05.893+08:00",
+      "affected": [
+        {
+          "seed": 46,
+          "model": "baseline",
+          "epoch": 148,
+          "logged_seconds": 3897.0694
+        },
+        {
+          "seed": 46,
+          "model": "pygos_net",
+          "epoch": 122,
+          "logged_seconds": 3897.8965
+        }
+      ]
+    }
+  ],
+  "summary_by_run": [
+    {
+      "seed": 45,
+      "model": "baseline",
+      "excluded_standby_epochs": [],
+      "epochs_in_timing_summary": 200,
+      "median_epoch_seconds": 140.09555
+    },
+    {
+      "seed": 45,
+      "model": "pygos_net",
+      "excluded_standby_epochs": [],
+      "epochs_in_timing_summary": 200,
+      "median_epoch_seconds": 167.65615000000003
+    },
+    {
+      "seed": 46,
+      "model": "baseline",
+      "excluded_standby_epochs": [
+        102,
+        148
+      ],
+      "epochs_in_timing_summary": 198,
+      "median_epoch_seconds": 134.0616
+    },
+    {
+      "seed": 46,
+      "model": "pygos_net",
+      "excluded_standby_epochs": [
+        83,
+        122
+      ],
+      "epochs_in_timing_summary": 198,
+      "median_epoch_seconds": 157.91235
+    }
+  ]
+}
