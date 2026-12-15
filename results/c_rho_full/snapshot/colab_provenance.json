@@ -11,5 +11,8 @@
     "historical_csv_sources": {}
   },
   "run": "c_rho_full",
-  "completed_epochs": 50
+  "completed_epochs": 100,
+  "cpu_start_epoch": 81,
+  "training_budget": 100,
+  "resumed_from_epoch": 80
 }

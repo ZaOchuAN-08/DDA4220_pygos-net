@@ -1,0 +1,15 @@
+{
+  "input": {
+    "source_commit": "5933b6d75304d1cd642e41e6ee2b231799ea22a1",
+    "manifest_rows": {
+      "train": 446,
+      "val": 146,
+      "test": 146
+    },
+    "image_count": 592,
+    "initialization_sha256": "55ef9ceb679981c88e16fdbe5ac1cd014f3110d64012ba1663e2d66ae9936fe3",
+    "historical_csv_sources": {}
+  },
+  "run": "c_rho_full",
+  "completed_epochs": 50
+}

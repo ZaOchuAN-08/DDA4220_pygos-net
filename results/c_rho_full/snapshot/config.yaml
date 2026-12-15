@@ -13,7 +13,7 @@ data:
   num_workers: 0
   pin_memory: true
 training:
-  epochs: 50
+  epochs: 100
   batch_size: 1
   lr: 1.0e-05
   weight_decay: 0.0001
@@ -37,7 +37,7 @@ loss:
     eta: 0.5
     tolerance_margin: 1
     use_hard_negative: true
-output_dir: /content/c_rho_full_0mt38ya8
+output_dir: /content/c_rho_full_4h78wpq3
 data_sha256:
   train_manifest: 42e5481100575400e97f3a8fd26b3ac061ab98cebe2b54f93b141b11335e1071
   val_manifest: cf23eba329ffcc3cc46760bcae6880972cc195da9ca6964398c0b9b34879a3f0
