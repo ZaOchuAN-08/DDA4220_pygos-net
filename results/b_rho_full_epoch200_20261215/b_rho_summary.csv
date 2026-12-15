@@ -1,0 +1,2 @@
+run,control,rho,best_epoch,mae,rmse,best_score,late_mean,late_sample_sd,control_best_epoch,control_mae,control_rmse,control_best_score,control_late_mean,control_late_sample_sd,delta_mae,delta_rmse,delta_best_score,delta_late_mean,control_source
+rho_0.05,rho_0.10,0.05,189,19.121826590230203,38.37654169591771,57.49836828614791,77.37669465373058,13.926763360244708,85,19.34849549727897,39.09872047285963,58.4472159701386,81.82456987391869,16.52372553002378,-0.22666890704876863,-0.7221787769419237,-0.9488476839906923,-4.447875220188109,paired_seed42_200
