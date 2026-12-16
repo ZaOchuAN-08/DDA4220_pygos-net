@@ -1,0 +1,21 @@
+{
+  "seed": 45,
+  "epochs": 200,
+  "stage": "supplement",
+  "selected": [
+    {
+      "model": "plus_dcb",
+      "epoch": 49,
+      "mae": 21.476133211018286,
+      "rmse": 39.113448314064584,
+      "score": 60.58958152508287
+    },
+    {
+      "model": "plus_hardneg",
+      "epoch": 34,
+      "mae": 20.753423137207555,
+      "rmse": 38.25765101056405,
+      "score": 59.0110741477716
+    }
+  ]
+}
