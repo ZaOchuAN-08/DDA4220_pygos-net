@@ -1,0 +1,13 @@
+{
+  "main": "ade6f808f8730c450a76de4913d00eebb7c3416d",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "threshold": 0.5,
+  "stride": 8,
+  "sigma": 4,
+  "split_hashes": {
+    "train": "a74f3c6c5e12c3458f7956556e2d273baaf53145dfb537979dcaefab22cc6a77",
+    "val": "a3485935ac9cbd0879196648e74c494dacd74c75a2b8ddf714b1d4a7cc062358",
+    "test": "ee394077e247610e5cf2986b9f2f72a09bd3084c4705bf84e474d0249fb543a9"
+  }
+}
