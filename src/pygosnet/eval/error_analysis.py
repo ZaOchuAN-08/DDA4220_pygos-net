@@ -80,6 +80,24 @@ def decompose_with_support(pred_density, support, gt_total: float) -> dict:
     }
 
 
+def gaussian_breakdown(pred_density, gt_density) -> dict:
+    """Compare cell mass to the training target, including its truncated tails."""
+    pred = _density_map(pred_density, "pred_density")
+    target = _density_map(gt_density, "gt_density")
+    if pred.shape != target.shape:
+        raise ValueError("Prediction and Gaussian target shapes must match.")
+    if not np.isfinite(pred).all() or not np.isfinite(target).all():
+        raise ValueError("Density maps must be finite.")
+    support = target > 0
+    residual = pred - target
+    return {
+        "gaussian_deficit": float(np.maximum(-residual[support], 0).sum()),
+        "gaussian_excess": float(np.maximum(residual[support], 0).sum()),
+        "gaussian_background": float(pred[~support].sum()),
+        "gaussian_matched": float(np.minimum(pred, target).sum()),
+    }
+
+
 def counting_breakdown(
     pred_density,
     gt_points_yx,
@@ -87,7 +105,8 @@ def counting_breakdown(
     stride: int = 8,
     radius_cells: int = 1,
 ) -> dict:
-    # per-cell clipping: matched = sum(min(pred_cell, gt_cell))
+    # Point-cell overlap measures localization. Gaussian spreading can register
+    # missed and excess mass even when the predicted count is exact.
     pred_map = _density_map(pred_density, "pred_density")
     height, width = pred_map.shape
     points = np.asarray(to_numpy(gt_points_yx), dtype=np.float64).reshape(-1, 2)
@@ -181,6 +200,9 @@ def _aggregate(subset: pd.DataFrame, tier: str) -> dict:
         excess_mass = float(subset["excess_mass"].sum())
         row["excess_mass"] = excess_mass
         row["excess_rate"] = excess_mass / pred_total if pred_total > EPS else 0.0
+    for column in subset.columns:
+        if column.startswith(("gaussian_", "raw_gaussian_")) or column in ("count_under", "count_over"):
+            row[column] = float(subset[column].sum())
     return row
 
 

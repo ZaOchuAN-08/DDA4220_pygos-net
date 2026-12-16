@@ -52,12 +52,12 @@ D_out = D * 1[S >= 0.5]
 Both `D` and `D_out` are kept during evaluation. `error_analysis.masking_effect_record` decomposes the difference per image and `summarize_masking_effect` aggregates it per tier:
 
 - `fp_removed_mass`: density mass removed outside the GT support (background false positives eliminated);
-- `true_suppressed_mass`: density mass removed inside the GT support (real targets suppressed);
+- `true_suppressed_mass` measures the decrease in overlap with discrete point cells.
 - `mae_delta = masked_MAE - raw_MAE`: negative means masking reduces error;
-- `over_suppression_rate = true_suppressed / GT_total`: share of true target mass eaten by the mask;
+- `over_suppression_rate` divides that overlap decrease by the annotated count.
 - `miss_rate`: GT mass still not covered after masking.
 
-This table answers the question shared by Workstreams D and C: whether gains on L0/L1 come at the cost of suppressing real penguins on L3/L4. If L3/L4 show a positive `mae_delta` and an `over_suppression_rate` clearly above L1/L2, dense scenes are being undercounted by the mask. `--mask-threshold none` reproduces the soft-mask control.
+Compare signed errors before and after masking. MAE alone gives no direction. `--mask-threshold none` reproduces the soft-mask control.
 
 ## 4. Error-source decomposition
 
@@ -66,11 +66,13 @@ This table answers the question shared by Workstreams D and C: whether gains on 
 | Quantity | Meaning |
 |---|---|
 | `tp_mass` | `sum(min(pred_cell, gt_cell))` inside GT cells; countable, matched mass |
-| `excess_mass` | predicted mass above the GT count inside GT cells; duplicate responses in dense colonies |
-| `bg_fp_mass` | all mass outside the GT support; responses on rock, shadow, snow or water |
-| `missed_mass` | `max(GT_total - tp_mass, 0)`; missing counts |
+| `excess_mass` | surplus relative to point cells within the support |
+| `bg_fp_mass` | mass outside the point support |
+| `missed_mass` | unmatched point-cell mass |
 
-Identity: `pred_total = tp_mass + excess_mass + bg_fp_mass`. The summary reports `bg_fp_rate`, `miss_rate`, `excess_rate` and `net_error`, so reduced background error can be distinguished from increased missed targets instead of relying on aggregate MAE alone.
+The point-cell identity is `pred_total = tp_mass + excess_mass + bg_fp_mass`. Gaussian spreading can produce simultaneous missed and excess mass even for the exact training target.
+
+Use per-image `count_under` and `count_over` for the positive parts of GT minus prediction and prediction minus GT. Spatial `gaussian_deficit` and `gaussian_excess` sum cellwise deficits and surpluses within the positive Gaussian target support. `gaussian_background` sums density outside it. Signed count error equals excess plus background minus deficit up to rounding. The `raw_` columns repeat this calculation before masking. `gaussian_matched_removed` measures lost overlap with the Gaussian training target. Historical tables retain their point-cell definitions.
 
 ## 5. Visual outputs
 

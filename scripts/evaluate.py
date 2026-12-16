@@ -43,6 +43,7 @@ DENSITY = _load_density_module()
 
 from pygosnet.eval.error_analysis import (  # noqa: E402
     counting_breakdown,
+    gaussian_breakdown,
     masking_effect_record,
     select_representative_cases,
     summarize_error_sources,
@@ -152,8 +153,14 @@ def build_tables(index, keys, predictions, args):
             "density_correlation": density_correlation(density, gt_density),
             "density_ssim": density_ssim(density, gt_density),
             **decomposition,
+            **gaussian_breakdown(density, gt_density),
+            "count_under": max(0.0, sample["count"] - decomposition["pred_total"]),
+            "count_over": max(0.0, decomposition["pred_total"] - sample["count"]),
         }
         if predictions[key]["masked"] is not None:
+            raw_metrics = gaussian_breakdown(raw_density, gt_density)
+            row.update({f"raw_{key}": value for key, value in raw_metrics.items()})
+            row["gaussian_matched_removed"] = raw_metrics["gaussian_matched"] - row["gaussian_matched"]
             row.update(
                 masking_effect_record(
                     raw_density,

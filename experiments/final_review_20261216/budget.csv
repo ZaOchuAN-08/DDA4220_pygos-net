@@ -1,0 +1,7 @@
+epoch,same_as_final,seed42,seed43,seed44,seed45,seed46
+44,1,baseline,plus_hardneg,plus_hardneg,plus_hardneg,baseline
+50,1,baseline,baseline,plus_hardneg,plus_hardneg,baseline
+100,2,pygos_net,baseline,plus_hardneg,plus_hardneg,pygos_net
+120,2,pygos_net,plus_dcb,plus_hardneg,plus_hardneg,pygos_net
+160,4,pygos_net,pygos_net,plus_hardneg,plus_hardneg,plus_dcb
+200,5,pygos_net,pygos_net,baseline,plus_hardneg,plus_dcb

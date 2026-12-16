@@ -1,0 +1,11 @@
+mode,field,matched,first_difference
+default,tile,32,
+default,inputs,32,
+default,output,1,2
+default,gradient,0,1
+default,weights,0,1
+strict,tile,32,
+strict,inputs,32,
+strict,output,32,
+strict,gradient,32,
+strict,weights,32,
