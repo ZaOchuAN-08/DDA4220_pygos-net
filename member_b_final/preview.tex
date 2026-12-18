@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage[paperwidth=13in,paperheight=9in,margin=.55in]{geometry}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{HTML}{203D58}
+\pagestyle{empty}
+\newcommand{\panel}[4]{\noindent{\sffamily\color{ink}\large PYGOS-NET \quad / \quad #1\hfill\textbf{#2}}\par\medskip\hrule\vfill
+\centering\includegraphics[width=\linewidth,height=6.35in,keepaspectratio]{figures/#3.pdf}\par\vfill
+{\large\sffamily #4}\par}
+\begin{document}
+\panel{01}{Model architecture}{model_architecture}{Feature scaling precedes density prediction. The binary output mask selects the density cells counted at inference.}
+\clearpage
+\panel{02}{Dilated context block}{dcb_structure}{Three dilation rates sample the same grid. The projection restores the original channel count.}
+\clearpage
+\panel{03}{Prediction comparison}{prediction_comparison}{Each row shares one scale. Labels show the five-seed mean count and signed error.}
+\end{document}
