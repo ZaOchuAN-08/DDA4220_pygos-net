@@ -119,13 +119,23 @@ The full `table_B_tuning.csv` reports the configuration field, setting, seed, tr
 | +HN | 22.22 ± 0.60 | 37.97 ± 0.67 | 22.51 ± 1.31 | 39.04 ± 4.36 |
 | Full | 22.55 ± 1.00 | 41.09 ± 3.37 | 22.75 ± 1.36 | 41.95 ± 5.42 |
 
-**Test caption.** Mean ± sample SD across seeds on 146 held-out test images evaluated with a 0.50 mask threshold and validation-selected checkpoints. The original cohort uses seeds 42–44. The extended analysis includes seeds 45–46 and four supplementary training runs added after the first test review. Both cohorts evaluate the same 146 images. +DCB had the lowest mean test MAE and RMSE in both cohorts. Sources are `results/final_test_20261216/{test_results,test_summary,original_three_seed_summary}.csv` and `results/final_test_20261216/protocol.json`.
+**Test caption.** Mean ± sample SD across seeds on 146 held-out test tiles evaluated with a 0.50 mask threshold and validation-selected checkpoints. The original cohort uses seeds 42–44. The extended analysis includes seeds 45–46 and four supplementary training runs added after the first test review. Both cohorts evaluate the same 146 tiles. +DCB had the lowest mean test MAE and RMSE in both cohorts. Sources are `results/final_test_20261216/{test_results,test_summary,original_three_seed_summary}.csv` and `results/final_test_20261216/protocol.json`.
+
+## Discussion updates from the December 16 final review
+
+**Source overlap.** Validation and test contain distinct tiles drawn from aerial images also represented in training. All 14 test source groups and all 15 validation source groups appear in the training set. Of the 146 test tiles, 128 share an edge with a training tile from the same image. The corresponding validation count is 124 of 146. The results measure generalization to held-out tiles within these sources. Generalization to unseen aerial scenes remains untested. Source is `experiments/final_review_20261216/source_overlap.csv`.
+
+**Uncertainty in the test ranking.** In the extended cohort, the paired mean test RMSE difference for +DCB minus Baseline was −2.54 penguins per image. The 95% percentile interval from shared resampling of test source groups and training seeds was [−8.31, 4.19]. Dropping one test source group at a time with checkpoints fixed gave differences from −3.18 to −0.92. The observed ranking supports a descriptive comparison on this split, with substantial uncertainty in the estimated gain. Source is `experiments/final_review_20261216/paired_intervals.csv`.
+
+**Count error and spatial diagnostics.** Under- and over-counting are the positive parts of ground truth minus prediction and prediction minus ground truth, respectively. Historical `missed_mass` and `true_suppressed_mass` measure point-cell overlap and overlap removed by masking. For spatial interpretation, the updated evaluator computes deficits and excess against the Gaussian training target. Per-image count errors should support any statement about under- or over-counting. Reduced background mass alone does not establish a causal Hard Negative effect. Sources are `docs/eval_protocol.md` and `experiments/final_review_20261216/spatial.csv`.
+
+**Replay and retrospective analyses.** Replaying all 20 selected checkpoints reproduced the archived test MAE and RMSE to within 0.003 and 0.006, respectively. Several evaluation exports have file hashes that differ from the listed originals. The close replay supports numerical reproducibility, while parameter identity remains unverified for exports without the original files. Five-seed ensembles, source-removal diagnostics, and budget analyses are retrospective. The formal test table reports individual-model metrics averaged across seeds. Sources are `experiments/final_review_20261216/{README.md,provenance.csv,weight_checks.csv,ensemble.csv,budget.csv}`.
 
 ## Contribution and reproducibility
 
 **Contribution text for the team statement.** Member C documented the structural, segmentation, and hard-negative background objectives, ran the C mining-fraction pilot and follow-up, and consolidated the tuning results. Member C prepared the validation ablation table, the paired analysis, and the corresponding figures, and cross-checked the published held-out test summary for manuscript integration.
 
-The figures and numeric tables can be regenerated with Python and Matplotlib from the repository used for this handoff, local HEAD `c56a7bfdcadfdde0741f72f2c8d285c3e9468412`.
+The figures and numeric tables can be regenerated with Python and Matplotlib. They were first built at local HEAD `c56a7bfdcadfdde0741f72f2c8d285c3e9468412`; regeneration at `ad46268bc5fcd981c44fbc2f7556217d5c72e072` reproduced all five data CSVs and both PNG figures byte for byte. The discussion above incorporates the final review at the newer commit.
 
 ```sh
 python build_member_c.py /path/to/DDA4220_pygos-net /path/to/output
